@@ -28,7 +28,6 @@ $faqs_for_js = array_map(
 );
 ?>
 
-<!-- overflow-x-clip evita que la página haga scroll horizontal hacia los lados -->
 <section id="respuestas" class="w-full scroll-mt-20 overflow-x-clip bg-white py-12 sm:py-16 lg:py-24"
     data-support-faq data-support-all='<?php echo esc_attr( wp_json_encode( $faqs_for_js ) ); ?>'>
 
@@ -49,13 +48,11 @@ $faqs_for_js = array_map(
             </p>
         </div>
 
-        <!-- Margen negativo solo en móvil para que el scroll toque los bordes -->
         <div class="qh-faq-tabs-wrap -mx-5 mt-6 sm:mx-0"
              data-faq-tabs-wrap
              data-at-start="true"
              data-at-end="true">
 
-            <!-- Flecha izquierda: nace oculta. El JS la muestra si hay scroll hacia la izquierda -->
             <button type="button"
                     data-faq-tabs-prev
                     aria-label="<?php esc_attr_e( 'Ver temas anteriores', 'quantia-hub' ); ?>"
@@ -64,7 +61,6 @@ $faqs_for_js = array_map(
                 <?php echo quantia_icon( 'arrow-left', 'h-4 w-4' ); ?>
             </button>
 
-            <!-- Contenedor de los botones con padding normal (px-5 sm:px-0) -->
             <div role="tablist"
                  aria-label="<?php esc_attr_e( 'Filtrar por tema', 'quantia-hub' ); ?>"
                  data-faq-tabs
@@ -87,7 +83,6 @@ $faqs_for_js = array_map(
                 <?php endforeach; ?>
             </div>
 
-            <!-- Flecha derecha: nace oculta. El JS la muestra si hay más contenido a la derecha -->
             <button type="button"
                     data-faq-tabs-next
                     aria-label="<?php esc_attr_e( 'Ver más temas', 'quantia-hub' ); ?>"

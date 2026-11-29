@@ -58,15 +58,6 @@ $cred_lg_cols     = $cred_lg_map[ min( 4, max( 1, $cred_count ) ) ] ?? 'lg:grid-
                     'location' => 'hero',
                     'class'    => '!px-7 !py-3.5 !text-base',
                 ) ); ?>
-                
-                <!--
-                <a href="#demo" class="inline-flex items-center gap-2 rounded-full border border-white/25 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-white/60 hover:bg-white/10">
-                    <span class="text-qh-300">
-                        <?php // echo quantia_icon( 'play', 'h-4 w-4' ); ?>
-                    </span>
-                    <?php // esc_html_e( 'Prueba la demo', 'quantia-hub' ); ?>
-                </a>
-                -->
             </div>
         </div>
 

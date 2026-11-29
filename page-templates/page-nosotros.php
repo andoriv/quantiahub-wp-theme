@@ -175,11 +175,6 @@ $marquee_cta  = trim( str_repeat( __( 'Abre tu cuenta · Respaldo MMG Bank · ',
                     <p class="mt-4 max-w-md text-base leading-relaxed text-ink/65">
                         <?php esc_html_e( 'Tratamos tus datos personales conforme a la normativa panameña aplicable. Consulta finalidades, transferencias y tus derechos en el aviso de privacidad.', 'quantia-hub' ); ?>
                     </p>
-                    <a href="<?php echo esc_url( home_url( '/legal/aviso-de-privacidad/' ) ); ?>"
-                        class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-qh-700 transition-colors hover:text-ink">
-                        <?php esc_html_e( 'Ver aviso de privacidad', 'quantia-hub' ); ?>
-                        <?php echo quantia_icon( 'arrow-right', 'h-4 w-4' ); ?>
-                    </a>
                 </div>
             </div>
 
@@ -223,9 +218,6 @@ $marquee_cta  = trim( str_repeat( __( 'Abre tu cuenta · Respaldo MMG Bank · ',
                             'location' => 'about',
                             'class'    => '!px-7 !py-3.5 !text-base',
                         ) ); ?>
-                        <!-- <a href="<?php echo esc_url( home_url( '/productos/inversiones/' ) ); ?>" class="rounded-full border border-white/30 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-white/70 hover:bg-white/10">
-                            <?php esc_html_e( 'Ver Inversiones', 'quantia-hub' ); ?>
-                        </a> -->
                     </div>
                 </div>
             </div>

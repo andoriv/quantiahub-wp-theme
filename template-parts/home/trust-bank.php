@@ -23,16 +23,13 @@ $marquee_text   = trim( $data['regulators'] ) . ' · ';
 $marquee_repeat = str_repeat( $marquee_text, 3 );
 ?>
 
-<!-- El contenedor bg-ink junto con data-reveal-frame activa el efecto de escala y border-radius en scroll -->
 <div class="bg-ink" data-reveal-frame>
-    <!-- El hijo directo es el que recibe la animación -->
     <div class="origin-top overflow-hidden">
         
         <section class="w-full overflow-hidden bg-mist py-14 sm:py-20 lg:py-32" aria-labelledby="trust-bank-title">
             <div class="mx-auto max-w-6xl px-5 sm:px-6">
 
                 <?php if ( ! empty( $data['heading'] ) ) : ?>
-                    <!-- data-scroll-reveal-text divide el texto, data-highlight pinta las palabras clave -->
                     <h2 id="trust-bank-title" 
                         class="max-w-5xl font-display text-[clamp(1.75rem,1rem+3.3vw,4.5rem)] font-extrabold leading-[1.04] tracking-[-0.04em] text-ink" 
                         data-scroll-reveal-text
@@ -73,7 +70,6 @@ $marquee_repeat = str_repeat( $marquee_text, 3 );
                             <?php foreach ( (array) $data['items'] as $item ) : 
                                 if ( empty( $item['title'] ) ) continue; 
                             ?>
-                                <!-- data-slide hace que los items entren deslizándose lateralmente -->
                                 <div data-slide data-slide-from="<?php echo ( $loop_index++ % 2 === 0 ) ? '70' : '-70'; ?>">
                                     <div class="border-l-2 border-qh pl-5">
                                         <dt class="font-display text-2xl font-bold tracking-[-0.02em] text-ink"><?php echo esc_html( $item['title'] ); ?></dt>

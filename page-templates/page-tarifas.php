@@ -123,13 +123,6 @@ $marquee_x3  = trim( str_repeat( $marquee_raw, 3 ) );
                 </div>
             </div>
 
-            <!-- <p class="mt-12 font-display text-2xl font-bold tracking-[-0.02em] text-ink/40 sm:text-3xl"
-                data-fee-count aria-live="polite">
-                <span class="text-ink"><?php echo (int) $default_counts['rows']; ?> <?php esc_html_e( 'conceptos', 'quantia-hub' ); ?></span>
-                <?php esc_html_e( 'en el tarifario de', 'quantia-hub' ); ?> <?php echo esc_html( $default_schedule['short_label'] ); ?>.
-                <span class="text-qh"><?php echo (int) $default_counts['free']; ?> <?php esc_html_e( 'sin costo', 'quantia-hub' ); ?>.</span>
-            </p> -->
-
             <div class="mt-16">
                 <?php foreach ( $schedules as $s_index => $schedule ) :
                     $counts = quantia_fee_schedule_counts( $schedule );

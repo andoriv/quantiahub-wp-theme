@@ -1,18 +1,45 @@
 <?php
 /**
  * Sección de pasos de onboarding (Cómo empezar).
- * 
- * Contexto de Arquitectura:
- * - Ubicación: Home, antes de los testimonios.
- * - Origen de datos: quantia_fallback_onboarding_steps().
- * - Dependencias JS: Utiliza initStepsFill() y initMarquee() de motion.js.
  *
  * @package QuantiaHub
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$steps        = quantia_fallback_onboarding_steps();
+$steps = function_exists( 'quantia_fallback_onboarding_steps' )
+    ? quantia_fallback_onboarding_steps()
+    : array();
+
+if ( empty( $steps ) ) {
+    $steps = array(
+        array(
+            'id'          => 'descarga',
+            'title'       => __( 'Descarga Quantia Hub', 'quantia-hub' ),
+            'description' => __( 'Disponible en iOS y Android. Sin monto mínimo de apertura.', 'quantia-hub' ),
+            'visual'      => 'app',
+        ),
+        array(
+            'id'          => 'verifica',
+            'title'       => __( 'Verifica tu identidad', 'quantia-hub' ),
+            'description' => __( 'Toma una foto de tu documento y una selfie para validar tu identidad.', 'quantia-hub' ),
+            'visual'      => 'id',
+        ),
+        array(
+            'id'          => 'fondea',
+            'title'       => __( 'Fondea tu cuenta', 'quantia-hub' ),
+            'description' => __( 'Transfiere desde tu banco actual vía ACH o al instante con Kuara.', 'quantia-hub' ),
+            'visual'      => 'fondeo',
+        ),
+        array(
+            'id'          => 'activa',
+            'title'       => __( 'Activa tus productos', 'quantia-hub' ),
+            'description' => __( 'Dale un destino a tu dinero. Crea tu primera alcancía, comienza a invertir o a planificar tu retiro.', 'quantia-hub' ),
+            'visual'      => 'productos',
+        ),
+    );
+}
+
 $marquee_text = __( 'Descarga · Verifica · Fondea · Activa · ', 'quantia-hub' );
 $marquee_x3   = trim( str_repeat( $marquee_text, 3 ) );
 ?>
