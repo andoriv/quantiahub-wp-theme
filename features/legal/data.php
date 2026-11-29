@@ -611,7 +611,7 @@ function quantia_legal_privacy_sections(): array {
         array(
             'heading' => __( 'Responsable de los datos personales', 'quantia-hub' ),
             'blocks'  => array(
-                array( 'type' => 'p', 'text' => __( 'MMG Bank es el responsable del tratamiento de Datos Personales. Sus oficinas principales se encuentran ubicadas en Ave. Paseo del Mar, Costa del Este, MMG Tower, Piso 22, Ciudad Panamá, República de Panamá. Para temas relacionados con el ejercicio de los Derechos ARCOP, escribir a pdp@mmgbank.com o acceder a los formularios que están disponibles en la página www.mmgbank.com/pdp.', 'quantia-hub' ) ),
+                array( 'type' => 'p', 'text' => __( 'MMG Bank es el responsable del tratamiento de Datos Personales. Sus oficinas principales se encuentran ubicadas en Ave. Paseo del Mar, Costa del Este, MMG Tower, Planta baja, Ciudad Panamá, República de Panamá. Para temas relacionados con el ejercicio de los Derechos ARCOP, escribir a pdp@mmgbank.com o acceder a los formularios que están disponibles en la página www.mmgbank.com/pdp.', 'quantia-hub' ) ),
                 array(
                     'type'  => 'contact',
                     'items' => array(

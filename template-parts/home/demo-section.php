@@ -41,7 +41,7 @@ $marquee_text = __( 'Pruébala sin descargar nada · Pruébala sin descargar nad
                     <span class="text-qh"><?php esc_html_e( 'de descargarla.', 'quantia-hub' ); ?></span>
                 </h2>
                 <p class="mt-5 max-w-md text-base leading-relaxed text-ink/65 sm:mt-6 sm:text-lg">
-                    <?php esc_html_e( 'Esta es la app de Quantia Hub funcionando aquí mismo. Tócala, navega y descubre cómo se siente manejar tu dinero.', 'quantia-hub' ); ?>
+                    <?php esc_html_e( 'Vive la experiencia Quantia Hub antes de descargarla. Explora sus funcionalidades y descubre una nueva forma de gestionar tus finanzas.', 'quantia-hub' ); ?>
                 </p>
 
                 <ol class="mt-10 border-t border-ink/10">

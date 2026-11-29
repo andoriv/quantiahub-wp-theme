@@ -5,7 +5,7 @@ $whatsapp_num = quantia_option( 'contact_whatsapp_number', '+507 6477-7460' );
 $whatsapp_url = quantia_option( 'contact_whatsapp_url', 'https://wa.me/50764777460' );
 $phone        = quantia_option( 'contact_phone', '+507 208-7024' );
 $phone_url    = quantia_option( 'contact_phone_url', 'tel:+5072087024' );
-$email        = quantia_option( 'contact_email', 'quantia@mmgbank.com' );
+$email = 'quantia@mmgbank.com';
 $email_url    = quantia_option( 'contact_email_url', 'mailto:quantia@mmgbank.com' );
 
 $wa_link = $whatsapp_url . '?text=' . rawurlencode( __( 'Hola, necesito ayuda con Quantia Hub.', 'quantia-hub' ) );

@@ -6,32 +6,31 @@
 const $  = ( sel, ctx = document ) => ctx.querySelector( sel );
 const $$ = ( sel, ctx = document ) => Array.from( ctx.querySelectorAll( sel ) );
 
-/* ---------- Mobile menu ---------- */
 function initMobileMenu() {
-    const openBtn  = $( '[data-quantia-mobile-open]' );
-    const closeBtn = $( '[data-quantia-mobile-close]' );
-    const panel    = $( '[data-quantia-mobile-panel]' );
-    if ( ! openBtn || ! panel ) return;
+    const openBtn = document.querySelector('[data-quantia-mobile-open]');
+    const closeBtn = document.querySelector('[data-quantia-mobile-close]');
+    const panel = document.querySelector('[data-quantia-mobile-panel]');
 
-    const open = () => {
-        panel.hidden = false;
-        openBtn.setAttribute( 'aria-expanded', 'true' );
-        document.body.style.overflow = 'hidden';
-    };
-    const close = () => {
-        panel.hidden = true;
-        openBtn.setAttribute( 'aria-expanded', 'false' );
-        document.body.style.overflow = '';
+    if (!openBtn || !panel) return;
+
+    const toggleMenu = (isOpen) => {
+        if (isOpen) {
+            panel.classList.remove('hidden');
+            panel.classList.add('flex');
+            openBtn.setAttribute('aria-expanded', 'true');
+        } else {
+            panel.classList.add('hidden');
+            panel.classList.remove('flex');
+            openBtn.setAttribute('aria-expanded', 'false');
+        }
     };
 
-    openBtn.addEventListener( 'click', open );
-    closeBtn?.addEventListener( 'click', close );
-    document.addEventListener( 'keydown', ( e ) => {
-        if ( e.key === 'Escape' && ! panel.hidden ) close();
-    } );
+    openBtn.addEventListener('click', () => toggleMenu(true));
+    if (closeBtn) {
+        closeBtn.addEventListener('click', () => toggleMenu(false));
+    }
 }
 
-/* ---------- Products dropdown ---------- */
 function initProductDropdown() {
     const wrapper = $( '[data-quantia-dropdown]' );
     if ( ! wrapper ) return;
@@ -61,7 +60,6 @@ function initProductDropdown() {
     } );
 }
 
-/* ---------- Analytics stub ---------- */
 function initAnalytics() {
     window.dataLayer = window.dataLayer || [];
 
@@ -101,7 +99,6 @@ function initAnalytics() {
     } );
 }
 
-/* ---------- Boot ---------- */
 function boot() {
     initMobileMenu();
     initProductDropdown();

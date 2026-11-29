@@ -14,8 +14,7 @@ $wa_link = $whatsapp_url . '?text=' . rawurlencode( 'Hola, necesito ayuda con Qu
 <section id="canales" class="w-full scroll-mt-20 overflow-hidden bg-ink py-14 text-white sm:py-20 lg:py-28">
     <div class="mx-auto max-w-6xl px-5 sm:px-6">
         <h2 class="font-display text-4xl font-extrabold leading-[1.02] tracking-[-0.035em] sm:text-5xl">
-            ¿Prefieres hablar<br>
-            <span class="text-qh-300">con una persona?</span>
+            <?php esc_html_e( '¿Conversamos?', 'quantia-hub' ); ?>
         </h2>
 
         <ul class="mt-14 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-0">

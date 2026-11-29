@@ -36,6 +36,13 @@ function quantia_enqueue_assets(): void {
         QUANTIA_VERSION
     );
 
+    wp_enqueue_style( 
+        'quantia-app', 
+        QUANTIA_URI . '/assets/dist/app.css',
+        array(), 
+        QUANTIA_VERSION 
+    );
+
     wp_enqueue_style(
         'quantia-style',
         get_stylesheet_uri(),

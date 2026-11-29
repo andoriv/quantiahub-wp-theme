@@ -2,11 +2,6 @@
 /**
  * Fila individual de un beneficio/producto.
  *
- * Contexto de Arquitectura:
- * - Consumido por: account-benefits.php (mediante un bucle foreach).
- * - Dependencias visuales: Usa quantia_icon() y phone-frame.php.
- * - Dependencias JS: Utiliza initParallax, initMarquee y data-reveal-frame.
- *
  * @package QuantiaHub
  */
 
@@ -48,15 +43,17 @@ $marquee_x5   = trim( str_repeat( $marquee_text . ' ', 5 ) );
             <?php echo esc_html( $b['title'] ?? '' ); ?>
         </h3>
 
-        <div data-parallax data-parallax-speed="0.25" class="mt-8 sm:mt-10">
-            <p class="font-display font-extrabold leading-none tracking-[-0.05em] text-qh">
-                <?php if ( ! empty( $b['stat_prefix'] ) ) : ?>
-                    <span class="mr-2 text-[clamp(1.125rem,0.8rem+1.6vw,2.5rem)] tracking-[-0.03em]"><?php echo esc_html( $b['stat_prefix'] ); ?></span>
-                <?php endif; ?>
-                <span class="text-[clamp(2.75rem,1.4rem+6vw,7.5rem)]"><?php echo esc_html( $b['stat'] ?? '' ); ?></span>
-                <span class="mt-2 block text-base font-bold tracking-[-0.01em] text-ink/50 sm:text-xl"><?php echo esc_html( $b['stat_suffix'] ?? '' ); ?></span>
-            </p>
-        </div>
+        <?php if ( ! empty( $b['stat'] ) ) : ?>
+            <div data-parallax data-parallax-speed="0.25" class="mt-8 sm:mt-10">
+                <p class="font-display font-extrabold leading-none tracking-[-0.05em] text-qh">
+                    <?php if ( ! empty( $b['stat_prefix'] ) ) : ?>
+                        <span class="mr-2 text-[clamp(1.125rem,0.8rem+1.6vw,2.5rem)] tracking-[-0.03em]"><?php echo esc_html( $b['stat_prefix'] ); ?></span>
+                    <?php endif; ?>
+                    <span class="text-[clamp(2.75rem,1.4rem+6vw,7.5rem)]"><?php echo esc_html( $b['stat'] ); ?></span>
+                    <span class="mt-2 block text-base font-bold tracking-[-0.01em] text-ink/50 sm:text-xl"><?php echo esc_html( $b['stat_suffix'] ?? '' ); ?></span>
+                </p>
+            </div>
+        <?php endif; ?>
 
         <p class="mt-8 max-w-md text-base leading-relaxed text-ink/65"><?php echo esc_html( $b['description'] ?? '' ); ?></p>
 
@@ -77,7 +74,7 @@ $marquee_x5   = trim( str_repeat( $marquee_text . ' ', 5 ) );
 
         <?php if ( ! empty( $funds ) ) : ?>
             <div class="mt-10 border-t border-ink/10 pt-6">
-                <p class="text-sm font-semibold text-ink/45"><?php esc_html_e( 'Oferta de fondos', 'quantia-hub' ); ?></p>
+                <p class="text-sm font-semibold text-ink/45"><?php esc_html_e( 'Fondos disponibles', 'quantia-hub' ); ?></p>
                 <ul class="mt-3 flex flex-wrap gap-x-5 gap-y-2">
                     <?php foreach ( $funds as $fund ) : ?>
                         <li>
@@ -104,27 +101,23 @@ $marquee_x5   = trim( str_repeat( $marquee_text . ' ', 5 ) );
     </div>
 
     <div class="relative flex items-center justify-center py-6 sm:py-10">
-
-        <div data-marquee data-marquee-distance="25"
-            <?php echo $reversed ? 'data-marquee-reverse="true"' : ''; ?>
-            aria-hidden="true"
-            class="pointer-events-none absolute inset-x-[-30%] top-1/2 -translate-y-1/2 select-none overflow-hidden">
+        <div data-marquee data-marquee-distance="25" <?php echo $reversed ? 'data-marquee-reverse="true"' : ''; ?> aria-hidden="true" class="pointer-events-none absolute inset-x-[-30%] top-1/2 -translate-y-1/2 select-none overflow-hidden">
             <p class="whitespace-nowrap font-display font-extrabold leading-none tracking-[-0.04em] text-[clamp(5rem,12vw,10rem)] text-ink/[0.05]">
-                <?php echo $marquee_x5; // phpcs:ignore ?>
+                <?php echo $marquee_x5; ?>
             </p>
         </div>
 
         <div class="relative flex items-center justify-center">
-            <div aria-hidden="true"
-                class="absolute left-1/2 top-1/2 h-[260px] w-[calc(100%+3rem)] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] bg-mist min-[400px]:h-[290px] sm:h-[360px] sm:w-[calc(100%+6rem)] sm:rounded-[2.5rem] lg:h-[420px] lg:w-[calc(100%+8rem)] lg:rounded-[3rem]"></div>
+            <div aria-hidden="true" class="absolute left-1/2 top-1/2 h-[260px] w-[calc(100%+3rem)] -translate-x-1/2 -translate-y-1/2 rounded-[2rem] bg-mist min-[400px]:h-[290px] sm:h-[360px] sm:w-[calc(100%+6rem)] sm:rounded-[2.5rem] lg:h-[420px] lg:w-[calc(100%+8rem)] lg:rounded-[3rem]"></div>
 
-            <div data-parallax data-parallax-speed="<?php echo $reversed ? '0.55' : '0.45'; ?>"
-                 data-parallax-rotate="<?php echo $reversed ? '-4' : '4'; ?>"
-                 class="relative">
+            <div data-parallax data-parallax-speed="<?php echo $reversed ? '0.55' : '0.45'; ?>" data-parallax-rotate="<?php echo $reversed ? '-4' : '4'; ?>" class="relative">
+                
                 <?php get_template_part( 'template-parts/components/phone-frame', null, array(
-                    'label'  => $b['screen_label'] ?? '',
-                    'screen' => $screen,   
+                    'label'        => $b['screen_label'] ?? '',
+                    'screen'       => $screen,   
+                    'screen_image' => $b['screen_image'] ?? '', 
                 ) ); ?>
+                
             </div>
         </div>
     </div>

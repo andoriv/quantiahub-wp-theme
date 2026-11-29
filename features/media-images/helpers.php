@@ -119,14 +119,26 @@ function quantia_managed_image_has_override( string $key ): bool {
  * @return string Key del registry, o cadena vacía si no hay frame registrado.
  */
 function quantia_media_frame_key_for_screen( string $screen ): string {
-    $map = array(
-        'inicio'      => 'frame_inicio',
-        'inversiones' => 'frame_inversiones',
-        'alcancias'   => 'frame_alcancias',
-        'jubilación'  => 'frame_jubilacion',
-        'jubilacion'  => 'frame_jubilacion',
-        'tarjeta'     => 'frame_tarjeta',
-        'kuara'       => 'frame_kuara',
-    );
-    return $map[ $screen ] ?? '';
+    $clean = strtolower( remove_accents( $screen ) );
+
+    if ( strpos( $clean, 'jubila' ) !== false || strpos( $clean, 'retiro' ) !== false ) {
+        return 'frame_jubilacion';
+    }
+    if ( strpos( $clean, 'inversi' ) !== false ) {
+        return 'frame_inversiones';
+    }
+    if ( strpos( $clean, 'alcanc' ) !== false ) {
+        return 'frame_alcancias';
+    }
+    if ( strpos( $clean, 'tarjeta' ) !== false ) {
+        return 'frame_tarjeta';
+    }
+    if ( strpos( $clean, 'kuara' ) !== false ) {
+        return 'frame_kuara';
+    }
+    if ( strpos( $clean, 'inicio' ) !== false || strpos( $clean, 'cuenta' ) !== false ) {
+        return 'frame_inicio';
+    }
+
+    return '';
 }

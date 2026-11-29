@@ -34,7 +34,7 @@ $marquee_x3   = trim( str_repeat( $marquee_text, 3 ) );
                         <span class="text-qh-300"><?php esc_html_e( 'en minutos.', 'quantia-hub' ); ?></span>
                     </h2>
                     <p class="max-w-xs text-sm leading-relaxed text-white/60">
-                        <?php esc_html_e( 'Sin sucursales ni filas. Todo ocurre dentro de Quantia Hub.', 'quantia-hub' ); ?>
+                        <?php esc_html_e( 'Sin filas, todo desde la app de Quantia Hub.', 'quantia-hub' ); ?>
                     </p>
                 </div>
 

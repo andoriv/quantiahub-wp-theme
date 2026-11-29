@@ -11,7 +11,7 @@ get_header();
 
 $learn       = quantia_fallback_learn_articles();
 $learn_image = quantia_option( 'home_learn_image', quantia_brand_image( 'learn' ) );
-
+$hero_image = quantia_managed_image_src( 'home_learn_image' );
 $marquee_hero = trim( str_repeat( __( 'Conceptos · Artículos · Riesgo · Interés compuesto · Ahorro · ', 'quantia-hub' ), 3 ) );
 $marquee_art  = trim( str_repeat( __( 'Inversión · Ahorros · Jubilación · ', 'quantia-hub' ), 3 ) );
 ?>
@@ -143,9 +143,9 @@ $marquee_art  = trim( str_repeat( __( 'Inversión · Ahorros · Jubilación · '
                             'location' => 'about',
                             'class'    => '!px-7 !py-3.5 !text-base',
                         ) ); ?>
-                        <a href="<?php echo esc_url( home_url( '/productos/inversiones/' ) ); ?>" class="rounded-full border border-white/30 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-white/70 hover:bg-white/10">
+                        <!-- <a href="<?php echo esc_url( home_url( '/productos/inversiones/' ) ); ?>" class="rounded-full border border-white/30 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-white/70 hover:bg-white/10">
                             <?php esc_html_e( 'Ver Inversiones', 'quantia-hub' ); ?>
-                        </a>
+                        </a> -->
                     </div>
                 </div>
             </div>

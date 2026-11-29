@@ -13,8 +13,7 @@ $schedules  = quantia_fallback_fee_schedules();
 $legal_text = quantia_fallback_fee_legal_text();
 $sheet      = quantia_fallback_fee_sheet();
 
-// FORZAMOS LA RUTA CORRECTA DEL PDF AQUÍ
-$sheet['href'] = content_url( '/uploads/2026/10/Tarifario_Quantia_Hub.pdf' );
+$sheet['href'] = get_template_directory_uri() . '/assets/documents/Tarifario_Quantia_Hub.pdf';
 
 $default_schedule = $schedules[0];
 $default_counts   = quantia_fee_schedule_counts( $default_schedule );
@@ -51,7 +50,6 @@ $marquee_x3  = trim( str_repeat( $marquee_raw, 3 ) );
                 </p>
 
                 <div class="mt-9 flex flex-wrap items-center gap-3">
-                    <!-- Botón 1 (Hero): Añadido el atributo download -->
                     <a href="<?php echo esc_url( $sheet['href'] ); ?>"
                         download
                         target="_blank" rel="noopener noreferrer"
@@ -118,12 +116,12 @@ $marquee_x3  = trim( str_repeat( $marquee_raw, 3 ) );
                 </div>
             </div>
 
-            <p class="mt-12 font-display text-2xl font-bold tracking-[-0.02em] text-ink/40 sm:text-3xl"
+            <!-- <p class="mt-12 font-display text-2xl font-bold tracking-[-0.02em] text-ink/40 sm:text-3xl"
                 data-fee-count aria-live="polite">
                 <span class="text-ink"><?php echo (int) $default_counts['rows']; ?> <?php esc_html_e( 'conceptos', 'quantia-hub' ); ?></span>
                 <?php esc_html_e( 'en el tarifario de', 'quantia-hub' ); ?> <?php echo esc_html( $default_schedule['short_label'] ); ?>.
                 <span class="text-qh"><?php echo (int) $default_counts['free']; ?> <?php esc_html_e( 'sin costo', 'quantia-hub' ); ?>.</span>
-            </p>
+            </p> -->
 
             <div class="mt-16">
                 <?php foreach ( $schedules as $s_index => $schedule ) :
@@ -235,7 +233,6 @@ $marquee_x3  = trim( str_repeat( $marquee_raw, 3 ) );
                         <?php esc_html_e( 'Descarga el folleto oficial de tarifas con todos los conceptos, montos e impuestos aplicables.', 'quantia-hub' ); ?>
                     </p>
                     <div class="mt-9 flex flex-wrap items-center gap-3">
-                        <!-- Botón 2 (Footer CTA): Añadido el atributo download -->
                         <a href="<?php echo esc_url( $sheet['href'] ); ?>"
                             download
                             target="_blank" rel="noopener noreferrer"

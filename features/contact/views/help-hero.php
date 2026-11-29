@@ -1,7 +1,8 @@
+
 <?php
 defined( 'ABSPATH' ) || exit;
 
-$support_image = quantia_option( 'support_image', quantia_brand_image( 'support' ) );
+$support_image = quantia_managed_image_src( 'contact_support_image' );
 $topics        = quantia_get_faq_categories_from_cpt();
 ?>
 
@@ -10,6 +11,7 @@ $topics        = quantia_get_faq_categories_from_cpt();
 
         <div>
             <p class="text-sm font-semibold text-qh-700">Centro de ayuda</p>
+
             <h1 class="mt-4 font-display text-[clamp(2.125rem,1.2rem+3.8vw,5rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-ink">
                 Hola, ¿en qué<br>
                 <span class="text-qh">te ayudamos?</span>
@@ -18,12 +20,16 @@ $topics        = quantia_get_faq_categories_from_cpt();
             <form role="search" data-support-search
                 onsubmit="event.preventDefault(); document.getElementById('respuestas')?.scrollIntoView({behavior:'smooth'});"
                 class="mt-10">
+
                 <label for="help-search" class="sr-only">Busca tu pregunta</label>
+
                 <div class="flex items-center gap-3 rounded-full bg-white py-2 pl-6 pr-2 shadow-[0_20px_50px_-24px_rgba(11,31,23,0.35)] focus-within:ring-2 focus-within:ring-qh">
                     <?php echo quantia_icon( 'search', 'h-5 w-5 shrink-0 text-ink/40' ); ?>
+
                     <input id="help-search" data-support-query type="search"
                         placeholder="Ej. Kuara, límite de mi cuenta, bloquear tarjeta…"
                         class="min-w-0 flex-1 bg-transparent py-2.5 text-base text-ink outline-none placeholder:text-ink/40 [&::-webkit-search-cancel-button]:hidden">
+
                     <button type="submit" class="rounded-full bg-ink px-5 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-qh-700">
                         Buscar
                     </button>
@@ -33,6 +39,7 @@ $topics        = quantia_get_faq_categories_from_cpt();
             <?php if ( ! empty( $topics ) ) : ?>
                 <div class="mt-6 flex flex-wrap items-center gap-2">
                     <span class="mr-1 text-sm text-ink/50">Temas:</span>
+
                     <?php foreach ( $topics as $topic ) : ?>
                         <button type="button" data-support-topic="<?php echo esc_attr( $topic['id'] ); ?>"
                             class="rounded-full border border-ink/15 bg-white px-4 py-1.5 text-sm font-semibold text-ink/70 transition-colors hover:border-qh hover:text-ink">
@@ -43,11 +50,13 @@ $topics        = quantia_get_faq_categories_from_cpt();
             <?php endif; ?>
         </div>
 
-        <div class="relative mx-auto w-full max-w-sm lg:mr-0">
-            <div class="relative aspect-[4/5] w-full overflow-hidden rounded-[2rem]">
+        <div class="relative mx-auto w-full max-w-md lg:mr-0">
+            <div class="relative aspect-[4/5] w-full overflow-hidden rounded-3xl">
                 <?php if ( $support_image ) : ?>
-                    <img src="<?php echo esc_url( $support_image ); ?>" alt="Agente de soporte de Quantia Hub atendiendo a un cliente"
-                        class="h-full w-full object-cover object-[50%_5%]" loading="lazy" decoding="async">
+                    <img src="<?php echo esc_url( $support_image ); ?>"
+                        alt="Agente de soporte de Quantia Hub atendiendo a un cliente"
+                        class="block h-full w-full rounded-3xl object-cover object-center"
+                        loading="lazy" decoding="async">
                 <?php endif; ?>
             </div>
 
@@ -56,11 +65,13 @@ $topics        = quantia_get_faq_categories_from_cpt();
                     ¡Hola! Soy Andrea, de Quantia. ¿Cómo te ayudo hoy?
                 </p>
             </div>
+
             <div data-parallax data-parallax-speed="0.6" class="absolute -right-3 bottom-24 sm:-right-8">
                 <p class="max-w-[200px] rounded-2xl rounded-br-md bg-qh px-4 py-3 text-sm font-medium text-white shadow-[0_16px_40px_-16px_rgba(11,31,23,0.45)]">
                     Quiero bloquear mi tarjeta
                 </p>
             </div>
+
             <div data-parallax data-parallax-speed="0.2" class="absolute -left-4 bottom-6 sm:-left-10">
                 <p class="flex items-center gap-2 rounded-full bg-ink px-4 py-2 text-xs font-semibold text-white">
                     <span class="h-2 w-2 rounded-full bg-qh-300"></span>

@@ -17,10 +17,9 @@ function quantia_fallback_hero_background(): string {
 
 function quantia_fallback_hero_credentials(): array {
     return array(
-        array( 'value' => '30+',       'label' => __( 'años de MMG Bank en banca de inversión', 'quantia-hub' ) ),
+        array( 'value' => '+30',       'label' => __( 'Años de MMG Bank brindando asesoría a sus clientes.', 'quantia-hub' ) ),
         array( 'value' => 'SBP · SMV', 'label' => __( 'Banco regulado y supervisado en Panamá', 'quantia-hub' ) ),
-        array( 'value' => '4',         'label' => __( 'fondos gestionados por especialistas', 'quantia-hub' ) ),
-        array( 'value' => 'Latinex',   'label' => __( 'Participante de la Bolsa de Valores', 'quantia-hub' ) ),
+        array( 'value' => 'Latinex',   'label' => __( 'Fondos listados.', 'quantia-hub' ) ),
     );
 }
 
@@ -28,8 +27,8 @@ function quantia_fallback_hero_products(): array {
     return array(
         array( 'slug' => 'inversiones', 'label' => __( 'Inversiones', 'quantia-hub' ),  'value' => '+4.8%',                     'detail' => __( 'Tu portafolio este año', 'quantia-hub' ),      'dark' => false, 'speed' => -140 ),
         array( 'slug' => 'alcancias',   'label' => __( 'Alcancías', 'quantia-hub' ),    'value' => 'US$900',                    'detail' => __( 'Viaje, 60% de tu meta', 'quantia-hub' ),      'progress' => 60, 'dark' => false, 'speed' => -70 ),
-        array( 'slug' => 'jubilación',      'label' => __( 'Jubilación', 'quantia-hub' ),       'value' => 'US$8,920',                  'detail' => __( 'Fondo Quantia AFP', 'quantia-hub' ),          'dark' => false, 'speed' => -200 ),
-        array( 'slug' => 'tarjeta',     'label' => __( 'Tarjetas', 'quantia-hub' ),     'value' => __( 'Visa Débito', 'quantia-hub' ), 'detail' => '•••• 0104',                            'dark' => true,  'speed' => -110 ),
+        array( 'slug' => 'jubilación',  'label' => __( 'Jubilación', 'quantia-hub' ),   'value' => 'US$8,920',                  'detail' => __( 'Fondo Quantia AFP', 'quantia-hub' ),          'dark' => false, 'speed' => -200 ),
+        array( 'slug' => 'tarjeta',     'label' => __( 'Tarjeta', 'quantia-hub' ),      'value' => __( 'Visa Débito', 'quantia-hub' ), 'detail' => '•••• 0104',                            'dark' => true,  'speed' => -110 ),
     );
 }
 
@@ -38,14 +37,14 @@ function quantia_fallback_benefits(): array {
         array(
             'benefit_id' => 'inversiones',
             'product' => __( 'Inversiones', 'quantia-hub' ),
-            'title' => __( 'Invierte con la experiencia de MMG', 'quantia-hub' ),
+            'title' => __( 'Tus metas de inversión, nuestra experiencia', 'quantia-hub' ),
             'stat' => '100',
             'stat_prefix' => 'B/.',
-            'stat_suffix' => __( 'para empezar', 'quantia-hub' ),
-            'description' => __( 'Descubre tu perfil (Pasajero, Navegante o Aventurero) y tu dinero se distribuye en fondos diversificados administrados por MMG Asset Management.', 'quantia-hub' ),
+            'stat_suffix' => __( 'Monto mínimo de inversión.', 'quantia-hub' ),
+            'description' => __( 'Descubre tu perfil de inversión (Pasajero, Navegante o Aventurero) y conoce la estrategia de inversión recomendada entre nuestros fondos.', 'quantia-hub' ),
             'points' => array(
                 __( 'Compra de activos sin costo', 'quantia-hub' ),
-                __( 'Dividendos reinvertidos automáticamente', 'quantia-hub' ),
+                __( 'Los rendimientos generados se reinvierten para aprovechar el interés compuesto.', 'quantia-hub' ),
                 __( 'Cuatro fondos gestionados por especialistas', 'quantia-hub' ),
             ),
             'screen' => 'inversiones',
@@ -57,19 +56,19 @@ function quantia_fallback_benefits(): array {
         array(
             'benefit_id' => 'jubilación',
             'product' => __( 'Jubilación', 'quantia-hub' ),
-            'title' => __( 'Construye hoy la independencia de tu futuro', 'quantia-hub' ),
+            'title' => __( 'Planifica tu retiro, desde hoy', 'quantia-hub' ),
             'stat' => '3',
             'stat_prefix' => '',
-            'stat_suffix' => __( 'perfiles de jubilación', 'quantia-hub' ),
-            'description' => __( 'Conservador, Moderado o Agresivo: elige el plan que va con tu etapa y aporta mes a mes con Quantia AFP. El tiempo y el interés compuesto hacen el resto.', 'quantia-hub' ),
+            'stat_suffix' => __( 'estrategias, un mismo objetivo: tu retiro.', 'quantia-hub' ),
+            'description' => __( 'Conservador, Moderado o Agresivo: elige la estrategia que mejor se adapte a tu perfil y comienza a construir tu retiro con aportes mensuales en Quantia AFP. El tiempo y el interés compuesto hacen el resto.', 'quantia-hub' ),
             'points' => array(
-                __( 'Fondos Quantia Select, Fixed Income y Growth', 'quantia-hub' ),
+                __( 'Aportes mensuales desde $30.00', 'quantia-hub' ),
                 __( 'Aportes programados cada mes', 'quantia-hub' ),
                 __( 'Saldo e historial siempre a la vista', 'quantia-hub' ),
             ),
             'screen' => 'jubilación',
-            'screen_label' => __( 'Pantalla de jubilación de la app con el saldo acumulado del fondo', 'quantia-hub' ),
-            'link' => array( 'label' => __( 'Conoce Jubilación', 'quantia-hub' ), 'url' => home_url( '/productos/jubilación/' ) ),
+            'screen_label' => __( 'Pantalla de retiro de la app con el saldo acumulado del fondo', 'quantia-hub' ),
+            'link' => array( 'label' => __( 'Conoce Retiro', 'quantia-hub' ), 'url' => home_url( '/productos/jubilación/' ) ),
             'funds_plan' => 'jubilación',
             'funds_url' => home_url( '/productos/jubilación/#fondos' ),
         ),
@@ -80,11 +79,12 @@ function quantia_fallback_benefits(): array {
             'stat' => '4%',
             'stat_prefix' => '',
             'stat_suffix' => __( 'anual', 'quantia-hub' ),
-            'description' => __( 'Ganas un interés anualizado sobre tu saldo promedio mensual, hasta B/. 50,000. Lo recibes en tu cuenta el día 1 de cada mes. La tasa está sujeta a cambios.', 'quantia-hub' ),
+            'description' => __( 'Gana un interés anual sobre tu saldo promedio mensual, hasta un monto máximo de $50,000.00. *Tasa sujeta a cambios.', 'quantia-hub' ),
             'points' => array(
                 __( 'Sin monto mínimo para mantener tu cuenta activa', 'quantia-hub' ),
-                __( 'Recibe por ACH, Kuara y entre usuarios Quantia', 'quantia-hub' ),
-                __( 'Revisa cada movimiento en tiempo real', 'quantia-hub' ),
+                __( 'Recarga tu cuenta a través de transferencias locales (ACH), Kuara o entre usuarios Quantia.', 'quantia-hub' ),
+                __( 'Revisa tus movimientos en tiempo real.', 'quantia-hub' ),
+                __( 'Los intereses se pagan el 01 de cada mes.', 'quantia-hub' ),
             ),
             'screen' => 'inicio',
             'screen_label' => __( 'Pantalla de inicio de la app con saldo disponible y productos', 'quantia-hub' ),
@@ -93,15 +93,15 @@ function quantia_fallback_benefits(): array {
         array(
             'benefit_id' => 'kuara',
             'product' => __( 'Kuara', 'quantia-hub' ),
-            'title' => __( 'Transfiere a otros bancos al instante', 'quantia-hub' ),
+            'title' => __( 'Transfiere entre bancos afiliados al instante.', 'quantia-hub' ),
             'stat' => '24/7',
             'stat_prefix' => '',
-            'stat_suffix' => __( 'transferencias interbancarias', 'quantia-hub' ),
-            'description' => __( 'Kuara es la plataforma para enviar dinero a otros bancos de forma instantánea. Las transacciones se procesan al momento, a cualquier hora, y no tienen comisión.', 'quantia-hub' ),
+            'stat_suffix' => '',
+            'description' => __( 'Kuara es una plataforma de pagos que te permite enviar dinero de forma instantánea entre bancos afiliados.', 'quantia-hub' ),
             'points' => array(
                 __( 'Sin comisión por transferencia', 'quantia-hub' ),
                 __( 'Acreditación inmediata', 'quantia-hub' ),
-                __( 'MMG Bank, Global Bank, Banesco y Banistmo', 'quantia-hub' ),
+                __( 'Puedes transferir entre MMG Bank, Global Bank, Banesco, Banistmo y Caja de Ahorros.', 'quantia-hub' ),
             ),
             'screen' => 'kuara',
             'screen_label' => __( 'Pantalla de transferencia Kuara con banco destino, monto y confirmación instantánea', 'quantia-hub' ),
@@ -110,16 +110,12 @@ function quantia_fallback_benefits(): array {
         array(
             'benefit_id' => 'alcancias',
             'product' => __( 'Alcancías', 'quantia-hub' ),
-            'title' => __( 'Tú decides cuánto ahorrar', 'quantia-hub' ),
+            'title' => __( 'Separa tu dinero por propósitos', 'quantia-hub' ),
             'stat' => __( 'A tu ritmo', 'quantia-hub' ),
             'stat_prefix' => '',
-            'stat_suffix' => __( 'crear alcancías', 'quantia-hub' ),
-            'description' => __( 'Crea alcancías META con fecha y monto objetivo, o LIBRE para ahorrar a tu ritmo. Programa aportes automáticos y mira tu avance.', 'quantia-hub' ),
-            'points' => array(
-                __( 'Aportes y jubilacións sin penalización', 'quantia-hub' ),
-                __( 'Aportes automáticos programados', 'quantia-hub' ),
-                __( 'Avance de cada meta siempre a la vista', 'quantia-hub' ),
-            ),
+            'stat_suffix' => '',
+            'description' => __( 'Organiza tus finanzas y ahorra con las alcancías META o LIBRE a tu ritmo. Las alcancías también ganan intereses.', 'quantia-hub' ),
+            'points' => array(),
             'screen' => 'alcancias',
             'screen_label' => __( 'Pantalla de alcancías de la app con metas y porcentaje de avance', 'quantia-hub' ),
             'link' => array( 'label' => __( 'Conoce Alcancías', 'quantia-hub' ), 'url' => home_url( '/productos/alcancias/' ) ),
@@ -128,13 +124,13 @@ function quantia_fallback_benefits(): array {
             'benefit_id' => 'tarjeta',
             'product' => __( 'Tarjeta Visa Débito', 'quantia-hub' ),
             'title' => __( 'Paga y retira con tu Visa Débito', 'quantia-hub' ),
-            'stat' => '3,000',
-            'stat_prefix' => 'B/.',
-            'stat_suffix' => __( 'de cobertura por evento', 'quantia-hub' ),
-            'description' => __( 'Usa el saldo de tu cuenta en comercios, compras online, suscripciones y cajeros. El seguro de fraude protege tu dinero ante transacciones no reconocidas.', 'quantia-hub' ),
+            'stat' => '',
+            'stat_prefix' => '',
+            'stat_suffix' => '',
+            'description' => __( 'Realiza todas tus compras en comercios, en línea o retira efectivo en los cajeros automáticos. Cuenta con seguro de fraude hasta una cobertura de $3,000.00 por evento.', 'quantia-hub' ),
             'points' => array(
-                __( 'Bloquéala desde la app con un toque', 'quantia-hub' ),
-                __( 'Vincúlala y actívala al instante', 'quantia-hub' ),
+                __( 'Bloquea tu tarjeta desde la app.', 'quantia-hub' ),
+                __( 'Vincula tu tarjeta en la app y se activa al instante.', 'quantia-hub' ),
                 __( 'Envío sin costo en Panamá Centro', 'quantia-hub' ),
             ),
             'screen' => 'tarjeta',
@@ -165,11 +161,11 @@ function quantia_fallback_about_highlights(): array {
     return array(
         array(
             'title'       => __( 'Una solución de MMG Bank', 'quantia-hub' ),
-            'description' => __( 'Quantia es la aplicación financiera de MMG Bank Corporation, banca de inversión con trayectoria en Panamá.', 'quantia-hub' ),
+            'description' => __( 'MMG Bank es una institución bancaria con amplia trayectoria en el sector financiero panameño.', 'quantia-hub' ),
         ),
         array(
-            'title'       => __( 'Entidades reguladas', 'quantia-hub' ),
-            'description' => __( 'Operamos bajo la supervisión de la Superintendencia de Bancos de Panamá y la Superintendencia del Mercado de Valores.', 'quantia-hub' ),
+            'title'       => __( 'Entidades que nos regulan', 'quantia-hub' ),
+            'description' => __( 'MMG Bank Corporation está regulado y supervisado por la Superintendencia de Bancos de Panamá y la Superintendencia del Mercado de Valores.', 'quantia-hub' ),
         ),
         array(
             'title'       => __( 'Tu información protegida', 'quantia-hub' ),
@@ -183,7 +179,7 @@ function quantia_fallback_onboarding_steps(): array {
         array(
             'id'          => 'descarga',
             'title'       => __( 'Descarga Quantia Hub', 'quantia-hub' ),
-            'description' => __( 'Disponible en iOS y Android, sin costo de apertura ni saldo mínimo.', 'quantia-hub' ),
+            'description' => __( 'Disponible en iOS y Android. Sin monto mínimo de apertura.', 'quantia-hub' ),
             'visual'      => 'app',
         ),
         array(
@@ -195,13 +191,13 @@ function quantia_fallback_onboarding_steps(): array {
         array(
             'id'          => 'fondea',
             'title'       => __( 'Fondea tu cuenta', 'quantia-hub' ),
-            'description' => __( 'Transfiere desde tu banco actual vía ACH o al instante con Kuara al número de cuenta asignado, o desde tu billetera digital.', 'quantia-hub' ),
+            'description' => __( 'Transfiere desde tu banco actual vía ACH o al instante con Kuara. Utiliza tu número de cuenta asignado o el número de celular con el que te afiliaste como tu número de cuenta.', 'quantia-hub' ),
             'visual'      => 'fondeo',
         ),
         array(
             'id'          => 'activa',
             'title'       => __( 'Activa tus productos', 'quantia-hub' ),
-            'description' => __( 'Con tu saldo listo, crea tu primera alcancía, solicita tu tarjeta o empieza a invertir.', 'quantia-hub' ),
+            'description' => __( 'Dale un destino a tu dinero. Crea tu primera alcancía, comienza a invertir o a planificar tu retiro.', 'quantia-hub' ),
             'visual'      => 'productos',
         ),
     );
@@ -339,8 +335,8 @@ function quantia_fallback_fee_schedules(): array {
                         array( 'concept' => __( 'Membresía anual de la tarjeta débito', 'quantia-hub' ),                                          'cost' => 'B/. 21.40' ),
                         array( 'concept' => __( 'Reposición de tarjeta débito', 'quantia-hub' ),                                                  'cost' => 'B/. 26.75' ),
                         array( 'concept' => __( 'Reimpresión de clave', 'quantia-hub' ),                                                          'cost' => 'B/. 5.35' ),
-                        array( 'concept' => __( 'Consultas y transacciones en cajeros automáticos de la red CLAVE', 'quantia-hub' ),              'cost' => 'B/. 1.07' ),
-                        array( 'concept' => __( 'Consultas y transacciones en cajeros automáticos fuera de la red CLAVE', 'quantia-hub' ),        'cost' => __( '3.21% + ITBMS', 'quantia-hub' ), 'note' => __( 'Del monto a retirar, mínimo B/. 7.49', 'quantia-hub' ) ),
+                        array( 'concept' => __( 'Consultas y transacciones en cajeros automáticos de la red local', 'quantia-hub' ),              'cost' => 'B/. 1.07' ),
+                        array( 'concept' => __( 'Consultas y transacciones en cajeros automáticos fuera de la red local', 'quantia-hub' ),        'cost' => __( '3.21% + ITBMS', 'quantia-hub' ), 'note' => __( 'Del monto a retirar, mínimo B/. 7.49', 'quantia-hub' ) ),
                         array( 'concept' => __( 'Seguro de fraude Visa Débito', 'quantia-hub' ),                                                  'cost' => 'B/. 1.05', 'note' => __( 'Máx. B/. 3,000 por evento. Deducible B/. 50.00', 'quantia-hub' ) ),
                         array( 'concept' => __( 'Cargo por reclamo Visa Débito', 'quantia-hub' ),                                                 'cost' => 'B/. 21.40' ),
                         array( 'concept' => __( 'Envío de tarjeta y clave en Panamá Centro', 'quantia-hub' ),                                     'cost' => __( 'Sin costo', 'quantia-hub' ) ),
@@ -380,8 +376,8 @@ function quantia_fallback_fee_schedules(): array {
                         array( 'concept' => __( 'Membresía anual de la tarjeta débito', 'quantia-hub' ),                                          'cost' => __( 'Sin costo', 'quantia-hub' ) ),
                         array( 'concept' => __( 'Reposición de tarjeta débito', 'quantia-hub' ),                                                  'cost' => 'B/. 16.05' ),
                         array( 'concept' => __( 'Reimpresión de clave', 'quantia-hub' ),                                                          'cost' => 'B/. 3.21' ),
-                        array( 'concept' => __( 'Consultas y transacciones en cajeros automáticos de la red CLAVE', 'quantia-hub' ),              'cost' => 'B/. 0.00', 'note' => __( 'Máx. 8 transacciones al mes, luego B/. 1.07 c/u', 'quantia-hub' ) ),
-                        array( 'concept' => __( 'Consultas y transacciones en cajeros automáticos fuera de la red CLAVE', 'quantia-hub' ),        'cost' => __( '3.21% + ITBMS', 'quantia-hub' ), 'note' => __( 'Del monto a retirar, mínimo B/. 7.49', 'quantia-hub' ) ),
+                        array( 'concept' => __( 'Consultas y transacciones en cajeros automáticos de la red local', 'quantia-hub' ),              'cost' => 'B/. 0.00', 'note' => __( 'Máx. 8 transacciones al mes, luego B/. 1.07 c/u', 'quantia-hub' ) ),
+                        array( 'concept' => __( 'Consultas y transacciones en cajeros automáticos fuera de la red local', 'quantia-hub' ),        'cost' => __( '3.21% + ITBMS', 'quantia-hub' ), 'note' => __( 'Del monto a retirar, mínimo B/. 7.49', 'quantia-hub' ) ),
                         array( 'concept' => __( 'Seguro de fraude Visa Débito', 'quantia-hub' ),                                                  'cost' => 'B/. 1.05', 'note' => __( 'Máx. B/. 3,000 por evento. Deducible B/. 50.00', 'quantia-hub' ) ),
                         array( 'concept' => __( 'Cargo por reclamo Visa Débito', 'quantia-hub' ),                                                 'cost' => 'B/. 21.40' ),
                         array( 'concept' => __( 'Envío de tarjeta y clave en Panamá Centro', 'quantia-hub' ),                                     'cost' => __( 'Sin costo', 'quantia-hub' ) ),
@@ -640,7 +636,7 @@ function quantia_fallback_products(): array {
                 array( 'concept' => __( 'Emisión de tarjeta débito', 'quantia-hub' ),                                                   'cost' => 'B/. 21.40', 'note' => __( 'Sin costo en cuentas de planilla', 'quantia-hub' ) ),
                 array( 'concept' => __( 'Membresía anual', 'quantia-hub' ),                                                             'cost' => 'B/. 21.40', 'note' => __( 'Sin costo en cuentas de planilla', 'quantia-hub' ) ),
                 array( 'concept' => __( 'Reposición de tarjeta débito', 'quantia-hub' ),                                                'cost' => 'B/. 26.75' ),
-                array( 'concept' => __( 'Consultas y transacciones en cajeros automáticos de la red CLAVE', 'quantia-hub' ),              'cost' => 'B/. 1.07' ),
+                array( 'concept' => __( 'Consultas y transacciones en cajeros automáticos de la red local', 'quantia-hub' ),              'cost' => 'B/. 1.07' ),
                 array( 'concept' => __( 'Seguro de fraude', 'quantia-hub' ),                                                            'cost' => 'B/. 1.05', 'note' => __( 'Máx. B/. 3,000 por evento. Deducible B/. 50.00', 'quantia-hub' ) ),
                 array( 'concept' => __( 'Envío de tarjeta y clave en Panamá Centro', 'quantia-hub' ),                                    'cost' => __( 'Sin costo', 'quantia-hub' ) ),
             ),
@@ -783,24 +779,24 @@ function quantia_fallback_regulators(): array {
         array(
             'name'        => 'Superintendencia de Bancos de Panamá',
             'short'       => 'SBP',
-            'description' => __( 'Supervisa la actividad bancaria de MMG Bank Corporation.', 'quantia-hub' ),
+            'description' => __( 'Regula y supervisa la actividad bancaria.', 'quantia-hub' ),
         ),
         array(
             'name'        => 'Superintendencia del Mercado de Valores',
             'short'       => 'SMV',
-            'description' => __( 'Regula la actividad de valores e inversiones.', 'quantia-hub' ),
+            'description' => __( 'Encargada de regular, supervisar y fiscalizar el mercado de valores.', 'quantia-hub' ),
         ),
         array(
-            'name'        => 'Latinex',
+            'name'        => 'Latinex (Bolsa Latinoamericana de Valores)',
             'short'       => 'Latinex',
-            'description' => __( 'Bolsa de valores en la que participa MMG Bank.', 'quantia-hub' ),
+            'description' => __( 'Bolsa de valores a través de la cual MMG Bank participa en el mercado de capitales.', 'quantia-hub' ),
         ),
     );
 }
 
 function quantia_fallback_trust_bank(): array {
     return array(
-        'heading'    => __( 'Detrás de la app hay un banco real: MMG Bank, banca de inversión con trayectoria en Panamá.', 'quantia-hub' ),
+        'heading'    => __( 'Quantia Hub es una solución de MMG Bank.', 'quantia-hub' ),
         'image'      => quantia_managed_image_src( 'home_trust_bank' ),
         'image_alt'  => __( 'Equipo de Quantia Hub trabajando en sus oficinas en Ciudad de Panamá', 'quantia-hub' ),
         'badge_kicker' => __( 'Una solución de', 'quantia-hub' ),
@@ -808,11 +804,11 @@ function quantia_fallback_trust_bank(): array {
         'items'      => array(
             array(
                 'title' => __( 'Respaldo de MMG Bank', 'quantia-hub' ),
-                'text'  => __( 'Quantia es la aplicación financiera de MMG Bank Corporation, banca de inversión con trayectoria en Panamá.', 'quantia-hub' ),
+                'text'  => __( 'MMG Bank es una institución bancaria con amplia trayectoria en el sector financiero panameño.', 'quantia-hub' ),
             ),
             array(
-                'title' => __( 'Entidades reguladas', 'quantia-hub' ),
-                'text'  => __( 'Operamos bajo la supervisión de la Superintendencia de Bancos de Panamá y la Superintendencia del Mercado de Valores.', 'quantia-hub' ),
+                'title' => __( 'Entidades que nos regulan', 'quantia-hub' ),
+                'text'  => __( 'MMG Bank Corporation está regulado y supervisado por la Superintendencia de Bancos de Panamá y la Superintendencia del Mercado de Valores.', 'quantia-hub' ),
             ),
             array(
                 'title' => __( 'Tu información protegida', 'quantia-hub' ),

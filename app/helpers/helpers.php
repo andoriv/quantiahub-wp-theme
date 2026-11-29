@@ -262,6 +262,7 @@ function quantia_icons_registry(): array {
         'facebook' => '<path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>',
         'linkedin' => '<path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/>',
         'youtube' => '<path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/>', 
+        'award' => '<circle cx="12" cy="8" r="6"/><path d="m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526"/>',
     );
 }
 
@@ -477,18 +478,18 @@ function quantia_fallback_claim_steps(): array {
     return array(
         array(
             'id'          => 'escribe',
-            'title'       => __( 'Send us your claim', 'quantia-hub' ),
-            'description' => __( 'Send it by email to reclamos@mmgbank.com or through a written note.', 'quantia-hub' ),
+            'title'       => __( 'Presenta tu reclamo', 'quantia-hub' ),
+            'description' => __( 'Envíalo por correo electrónico a reclamos@mmgbank.com o mediante una nota escrita.', 'quantia-hub' ),
         ),
         array(
             'id'          => 'constancia',
-            'title'       => __( 'Receive your acknowledgment', 'quantia-hub' ),
-            'description' => __( 'We confirm in writing that your claim has been received, using the same channel you used.', 'quantia-hub' ),
+            'title'       => __( 'Recibe tu constancia de recepción', 'quantia-hub' ),
+            'description' => __( 'Te confirmamos por escrito que hemos recibido tu reclamo, utilizando el mismo canal que empleaste para presentarlo.', 'quantia-hub' ),
         ),
         array(
             'id'          => 'respuesta',
-            'title'       => __( 'We respond within thirty days', 'quantia-hub' ),
-            'description' => __( 'The Claims Officer investigates your case and provides a personalized written response.', 'quantia-hub' ),
+            'title'       => __( 'Recibe nuestra respuesta en un plazo de treinta días', 'quantia-hub' ),
+            'description' => __( 'El Oficial de Atención de Reclamos investiga tu caso y te proporciona una respuesta personalizada por escrito.', 'quantia-hub' ),
         ),
     );
 }

@@ -1,27 +1,17 @@
 <?php
+/**
+ * Sección de ubicación y mapa.
+ *
+ * @package QuantiaHub
+ */
+
 defined( 'ABSPATH' ) || exit;
 
-$building = __( 'MMG Tower, piso 22', 'quantia-hub' );
-$name     = quantia_option( 'site_bank', 'MMG Bank Corporation' );
-$address  = __( 'Ave. Paseo del Mar, Costa del Este', 'quantia-hub' );
-$city     = __( 'Ciudad de Panamá, República de Panamá', 'quantia-hub' );
-$lat      = 9.0092;
-$lng      = -79.4668;
-$maps_url = 'https://www.google.com/maps/search/?api=1&query=MMG+Tower+Costa+del+Este+Panama';
-
-$bbox_delta = 0.003;
-$bbox = implode( ',', array(
-    $lng - $bbox_delta,
-    $lat - 0.002,
-    $lng + $bbox_delta,
-    $lat + 0.002,
-) );
-$osm_url = sprintf(
-    'https://www.openstreetmap.org/export/embed.html?bbox=%s&layer=mapnik&marker=%s,%s',
-    rawurlencode( $bbox ),
-    $lat,
-    $lng
-);
+$building  = __( 'MMG Tower, planta baja', 'quantia-hub' );
+$name      = quantia_option( 'site_bank', 'MMG Bank Corporation' );
+$address   = __( 'Ave. Paseo del Mar, Costa del Este', 'quantia-hub' );
+$city      = __( 'Ciudad de Panamá, República de Panamá', 'quantia-hub' );
+$maps_url  = 'https://www.google.com/maps/place/MMG+Bank/@9.0080894,-79.4775544,67m/data=!3m1!1e3!4m14!1m7!3m6!1s0x8faca8e3c043b96d:0x950286a7dd698ae7!2sMMG+Bank!8m2!3d9.0080596!4d-79.4774438!16s%2Fg%2F1hc2k248w!3m5!1s0x8faca8e3c043b96d:0x950286a7dd698ae7!8m2!3d9.0080596!4d-79.4774438!16s%2Fg%2F1hc2k248w?entry=ttu&g_ep=EgoyMDI2MTEyMy4wIKXMDSoASAFQAw%3D%3D';
 ?>
 
 <section aria-labelledby="oficina-titulo" class="w-full overflow-hidden bg-white py-12 sm:py-16 lg:py-24">
@@ -50,12 +40,15 @@ $osm_url = sprintf(
 
         <div data-parallax data-parallax-speed="0.12">
             <div class="overflow-hidden rounded-[2rem]">
-                <iframe
-                    src="<?php echo esc_url( $osm_url ); ?>"
-                    title="<?php echo esc_attr( sprintf( __( 'Mapa con la ubicación de %s', 'quantia-hub' ), $name ) ); ?>"
-                    loading="lazy"
-                    class="block h-[clamp(220px,40vw,300px)] w-full border-0"
-                    referrerpolicy="no-referrer-when-downgrade"></iframe>
+                <!-- MAPA OFICIAL DE GOOGLE MAPS -->
+                <iframe 
+                    id="google-maps-mmgtower"
+                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d292.7877525812707!2d-79.47755444472365!3d9.008089393735279!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8faca8e3c043b96d%3A0x950286a7dd698ae7!2sMMG%20Bank!5e1!3m2!1sen!2spa!4v1795906952128!5m2!1sen!2spa" 
+                    class="block h-[clamp(220px,40vw,300px)] w-full border-0" 
+                    allowfullscreen="" 
+                    loading="lazy" 
+                    referrerpolicy="strict-origin-when-cross-origin">
+                </iframe>
             </div>
         </div>
     </div>

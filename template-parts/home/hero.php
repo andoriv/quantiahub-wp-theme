@@ -11,6 +11,10 @@ $card_positions = array(
     '-left-1 bottom-[14%] sm:-left-8 sm:bottom-[16%]',
     '-right-1 bottom-0 sm:-right-4 sm:bottom-[6%]',
 );
+
+$cred_count       = count( $credentials );
+$cred_lg_map      = array( 1 => 'lg:grid-cols-1', 2 => 'lg:grid-cols-2', 3 => 'lg:grid-cols-3', 4 => 'lg:grid-cols-4' );
+$cred_lg_cols     = $cred_lg_map[ min( 4, max( 1, $cred_count ) ) ] ?? 'lg:grid-cols-3';
 ?>
 
 <section id="top-hero"
@@ -38,13 +42,13 @@ $card_positions = array(
 
             <h1 id="hero-title"
                 class="mt-5 font-display text-[clamp(2.125rem,1.1rem+4.4vw,4.375rem)] font-extrabold leading-[0.95] tracking-[-0.045em] sm:mt-6">
-                <?php esc_html_e( 'La experiencia de', 'quantia-hub' ); ?><br>
-                <?php esc_html_e( 'un banco de inversión.', 'quantia-hub' ); ?><br>
-                <span class="text-qh-300"><?php esc_html_e( 'En tu bolsillo.', 'quantia-hub' ); ?></span>
+                <?php esc_html_e( 'Tu dinero tiene', 'quantia-hub' ); ?><br>
+                <?php esc_html_e( 'muchos destinos.', 'quantia-hub' ); ?><br>
+                <span class="text-qh-300"><?php esc_html_e( 'Tú eliges el camino.', 'quantia-hub' ); ?></span>
             </h1>
 
             <p class="mt-5 max-w-md text-base leading-relaxed text-white/75 sm:mt-7 sm:text-lg">
-                <?php esc_html_e( 'Ahorra, invierte y planifica tu jubilación con el conocimiento de quienes llevan años haciéndolo.', 'quantia-hub' ); ?>
+                <?php esc_html_e( 'Ahorra, invierte y planifica tu retiro desde un solo lugar, con Quantia Hub.', 'quantia-hub' ); ?>
             </p>
 
             <div class="mt-9 flex flex-wrap items-center gap-3">
@@ -110,15 +114,25 @@ $card_positions = array(
     </div>
 
     <div class="relative border-t border-white/10 bg-ink/70 backdrop-blur">
-        <dl class="mx-auto grid max-w-7xl grid-cols-2 px-5 sm:px-6 lg:grid-cols-4">
-            <?php foreach ( $credentials as $i => $c ) : ?>
-                <div class="py-6 pr-4 <?php echo $i > 0 ? 'lg:border-l lg:border-white/10 lg:pl-8' : ''; ?> <?php echo $i % 2 === 1 ? 'border-l border-white/10 pl-4 lg:pl-8' : ''; ?>">
-                    <dt class="font-display text-2xl font-extrabold tracking-[-0.02em] text-white sm:text-3xl">
-                        <?php echo esc_html( $c['value'] ); ?>
-                    </dt>
-                    <dd class="mt-1 text-xs leading-snug text-white/60 sm:text-sm">
-                        <?php echo esc_html( $c['label'] ); ?>
-                    </dd>
+        <dl class="mx-auto grid max-w-7xl grid-cols-1 px-5 sm:grid-cols-3 sm:px-6">
+            <?php 
+            $cred_icons = array( 'award', 'shield-check', 'landmark' );
+            foreach ( $credentials as $i => $c ) : 
+                $icon_name = $cred_icons[ $i % 3 ];
+                $is_first  = ( $i === 0 );
+            ?>
+                <div class="flex items-center gap-4 py-4 sm:py-6 lg:gap-5 lg:py-7 <?php echo $is_first ? 'sm:pr-6' : 'border-t border-white/10 sm:border-l sm:border-t-0 sm:pl-6 lg:pl-10'; ?>">
+                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-qh-300/10 text-qh-300 ring-1 ring-qh-300/25 lg:h-12 lg:w-12">
+                        <?php echo quantia_icon( $icon_name, 'h-5 w-5' ); ?>
+                    </span>
+                    <div class="min-w-0">
+                        <dt class="font-display text-xl font-extrabold leading-none tracking-[-0.02em] text-white lg:text-[1.75rem]">
+                            <?php echo esc_html( $c['value'] ); ?>
+                        </dt>
+                        <dd class="mt-1.5 text-xs leading-snug text-white/65 lg:text-sm">
+                            <?php echo esc_html( $c['label'] ); ?>
+                        </dd>
+                    </div>
                 </div>
             <?php endforeach; ?>
         </dl>
