@@ -100,7 +100,7 @@ function quantia_visibility_render_page(): void {
 
             <?php foreach ( $groups as $group_label => $items ) : ?>
                 <h2 style="margin-top:28px"><?php echo esc_html( $group_label ); ?></h2>
-                <table class="form-table" role="presentation">
+                <table class="form-table">
                     <tbody>
                     <?php foreach ( $items as $key => $item ) :
                         $is_hidden = in_array( $key, $hidden, true );

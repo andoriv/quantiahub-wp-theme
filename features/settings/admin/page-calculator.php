@@ -40,14 +40,44 @@ function quantia_settings_page_calculator(): void {
                         <th style="width:60px"></th>
                     </tr>
                 </thead>
-                <tbody id="quantia-calc-rows">
+                                <tbody id="quantia-calc-rows">
                     <?php foreach ( $options as $i => $opt ) : ?>
                         <tr>
-                            <td><input type="text" name="options[<?php echo (int) $i; ?>][key]" value="<?php echo esc_attr( $opt['key'] ?? '' ); ?>" style="width:100%"></td>
-                            <td><input type="text" name="options[<?php echo (int) $i; ?>][name]" value="<?php echo esc_attr( $opt['name'] ?? '' ); ?>" style="width:100%"></td>
-                            <td><input type="text" name="options[<?php echo (int) $i; ?>][kind]" value="<?php echo esc_attr( $opt['kind'] ?? '' ); ?>" style="width:100%"></td>
-                            <td><input type="number" step="any" inputmode="decimal" min="0" max="1" name="options[<?php echo (int) $i; ?>][rate]" value="<?php echo esc_attr( $opt['rate'] ?? 0 ); ?>" style="width:100%"></td>
-                            <td><button type="button" class="button quantia-remove-row">×</button></td>
+                            <td>
+                                <input type="text" 
+                                       aria-label="<?php esc_attr_e( 'Clave de la opción', 'quantia-hub' ); ?>" 
+                                       name="options[<?php echo (int) $i; ?>][key]" 
+                                       value="<?php echo esc_attr( $opt['key'] ?? '' ); ?>" 
+                                       style="width:100%">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       aria-label="<?php esc_attr_e( 'Nombre de la opción', 'quantia-hub' ); ?>" 
+                                       name="options[<?php echo (int) $i; ?>][name]" 
+                                       value="<?php echo esc_attr( $opt['name'] ?? '' ); ?>" 
+                                       style="width:100%">
+                            </td>
+                            <td>
+                                <input type="text" 
+                                       aria-label="<?php esc_attr_e( 'Tipo de opción', 'quantia-hub' ); ?>" 
+                                       name="options[<?php echo (int) $i; ?>][kind]" 
+                                       value="<?php echo esc_attr( $opt['kind'] ?? '' ); ?>" 
+                                       style="width:100%">
+                            </td>
+                            <td>
+                                <input type="number" 
+                                       aria-label="<?php esc_attr_e( 'Tasa', 'quantia-hub' ); ?>" 
+                                       step="any" 
+                                       inputmode="decimal" 
+                                       min="0" 
+                                       max="1" 
+                                       name="options[<?php echo (int) $i; ?>][rate]" 
+                                       value="<?php echo esc_attr( $opt['rate'] ?? 0 ); ?>" 
+                                       style="width:100%">
+                            </td>
+                            <td>
+                                <button type="button" class="button quantia-remove-row" aria-label="<?php esc_attr_e( 'Eliminar fila', 'quantia-hub' ); ?>">×</button>
+                            </td>
                         </tr>
                     <?php endforeach; ?>
                 </tbody>

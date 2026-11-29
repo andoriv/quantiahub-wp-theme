@@ -94,7 +94,7 @@ function quantia_render_faq_form( string $action ): void {
             <input type="hidden" name="action" value="quantia_faq_save">
             <input type="hidden" name="faq_id" value="<?php echo (int) $id; ?>">
 
-            <table class="form-table" role="presentation">
+            <table class="form-table">
                 <tr>
                     <th scope="row">
                         <label for="faq_question">
@@ -136,7 +136,9 @@ function quantia_render_faq_form( string $action ): void {
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php esc_html_e( 'Location', 'quantia-hub' ); ?></th>
+                    <th scope="row">
+                        <label for="faq_product"><?php esc_html_e( 'Location', 'quantia-hub' ); ?></label>
+                    </th>
                     <td>
                         <select id="faq_product" name="faq_product">
                             <?php foreach ( $product_labels as $key => $label ) : ?>
@@ -157,7 +159,9 @@ function quantia_render_faq_form( string $action ): void {
                     </td>
                 </tr>
                 <tr>
-                    <th scope="row"><?php esc_html_e( 'Order', 'quantia-hub' ); ?></th>
+                    <th scope="row">
+                        <label for="faq_order"><?php esc_html_e( 'Order', 'quantia-hub' ); ?></label>
+                    </th>
                     <td>
                         <input type="number" id="faq_order" name="faq_order" class="small-text"
                                value="<?php echo (int) $order; ?>" min="0" step="1">

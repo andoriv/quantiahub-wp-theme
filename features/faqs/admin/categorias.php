@@ -104,7 +104,7 @@ function quantia_render_faqs_categorias(): void {
                     <input type="hidden" name="action" value="quantia_faq_cat_save">
                     <input type="hidden" name="cat_id" value="<?php echo $editing ? (int) $editing->term_id : 0; ?>">
 
-                    <table class="form-table" role="presentation">
+                    <table class="form-table">
                         <tr>
                             <th scope="row">
                                 <label for="cat_name">

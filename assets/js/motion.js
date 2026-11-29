@@ -19,8 +19,8 @@ function initParallax() {
 
     const items = nodes.map( ( el ) => ( {
         el,
-        speed: parseFloat( el.dataset.parallaxSpeed || '0.2' ),
-        rotate: parseFloat( el.dataset.parallaxRotate || '0' ),
+        speed: Number.parseFloat( el.dataset.parallaxSpeed || '0.2' ),
+        rotate: Number.parseFloat( el.dataset.parallaxRotate || '0' ),
     } ) );
 
     const update = () => {
@@ -111,7 +111,7 @@ function initMarquees() {
         return {
             el,
             p,
-            distance: parseFloat( el.dataset.marqueeDistance || '30' ),
+            distance: Number.parseFloat( el.dataset.marqueeDistance || '30' ),
             reverse: 'true' === el.dataset.marqueeReverse,
         };
     } ).filter( ( i ) => i.p );
@@ -221,7 +221,7 @@ function initSlideIn() {
 
     const items = nodes.map( ( el ) => ( {
         el,
-        from: parseFloat( el.dataset.slideFrom || '80' ),
+        from: Number.parseFloat( el.dataset.slideFrom || '80' ),
     } ) );
 
     const update = () => {
@@ -335,9 +335,9 @@ function initPointerParallax() {
             const closeEnough = Math.abs( state.tx - state.x ) < 0.001 && Math.abs( state.ty - state.y ) < 0.001;
 
             layers.forEach( ( layer ) => {
-                const fx  = parseFloat( layer.dataset.pointerX || '0' );
-                const fy  = parseFloat( layer.dataset.pointerY || '0' );
-                const rot = parseFloat( layer.dataset.pointerRotate || '0' );
+                const fx  = Number.parseFloat( layer.dataset.pointerX || '0' );
+                const fy  = Number.parseFloat( layer.dataset.pointerY || '0' );
+                const rot = Number.parseFloat( layer.dataset.pointerRotate || '0' );
 
                 const dx = state.x * fx;
                 const dy = state.y * fy;
@@ -418,7 +418,6 @@ function initFeeTabs() {
     } );
 }
 
-/* ---------- Fee scroll spy ---------- */
 function initFeeScrollSpy() {
     const links = Array.from( document.querySelectorAll( '[data-fee-nav]' ) )
         .map( ( a ) => ( { el: a, id: a.dataset.feeNav, target: document.getElementById( a.dataset.feeNav ) } ) )
@@ -484,7 +483,7 @@ function initProfileExplorer() {
                         ( isActive ? 'text-ink' : 'text-ink/25 group-hover:text-ink/55' );
                 }
 
-                const level = parseInt( tab.dataset.profileLevel || '0', 10 );
+                const level = Number.parseInt( tab.dataset.profileLevel || '0', 10 );
                 const bars  = Array.from( tab.querySelectorAll( '[data-bar]' ) );
                 bars.forEach( ( bar, i ) => {
                     const on = ( i + 1 ) <= level;
@@ -678,7 +677,7 @@ function initCompoundCalculator() {
 
         const getCheckedRate = () => {
             const checked = rates.find( ( r ) => r.checked );
-            return checked ? parseFloat( checked.dataset.rate || '0.07' ) : 0.07; 
+            return checked ? Number.parseFloat( checked.dataset.rate || '0.07' ) : 0.07; 
         };
 
         const syncRateStyles = () => {
@@ -754,7 +753,6 @@ function initCompoundCalculator() {
     } );
 }
 
-/* ---------- Support FAQ ---------- */
 function initSupportFaq() {
     const root = document.querySelector( '[data-support-faq]' );
     if ( ! root ) return;
@@ -903,7 +901,7 @@ function initContactForm() {
 
         const problems = [];
         if ( ! name ) problems.push( 'name' );
-        if ( ! /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test( email ) ) problems.push( 'email' );
+        if ( ! /^[^\s@]{1,64}@[^\s@]{1,255}\.[^\s@]{2,63}$/.test( email ) ) problems.push( 'email' );
         if ( ! phone ) problems.push( 'phone' );
         if ( ! newClient ) problems.push( 'new_client' );
         if ( ! inquiryType ) problems.push( 'inquiry_type' );

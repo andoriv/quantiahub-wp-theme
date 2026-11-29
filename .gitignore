@@ -7,6 +7,9 @@
 secrets.json
 opencode.json
 .scannerwork/
+.sonarlint/
+.vscode/
+sonar-project.properties
 
 # --- Carpetas Locales / Temporales ---
 script/

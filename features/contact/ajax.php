@@ -507,12 +507,7 @@ function quantia_handle_contact_form(): void {
      * Impide que la misma combinación de correo e IP
      * envíe nuevamente durante cinco minutos.
      */
-    $rate_key = 'quantia_contact_'
-        . md5(
-            strtolower( $email )
-            . '|'
-            . $ip
-        );
+    $rate_key = 'quantia_contact_' . wp_hash( strtolower( $email ) . '|' . $ip );
 
     if ( get_transient( $rate_key ) ) {
         quantia_contact_send_error(
