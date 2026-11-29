@@ -103,7 +103,7 @@ function quantia_render_media_images_page(): void {
                             <?php endif; ?>
 
                             <input type="hidden" name="img_<?php echo esc_attr( $key ); ?>_id" value="<?php echo (int) $id; ?>" data-image-id>
-                            <input type="text" name="img_<?php echo esc_attr( $key ); ?>_url" value="<?php echo esc_attr( $url ); ?>"
+                            <input type="text" aria-label="<?php esc_attr_e( 'Image URL', 'quantia-hub' ); ?>" name="img_<?php echo esc_attr( $key ); ?>_url" value="<?php echo esc_attr( $url ); ?>"
                                    placeholder="https://…" class="regular-text" style="width:100%;margin-bottom:8px" data-image-url>
 
                             <div style="display:flex;flex-wrap:wrap;gap:6px">

@@ -157,19 +157,36 @@ function quantia_fallback_funds( string $plan ): array {
     );
 }
 
+/**
+ * Descripciones compartidas entre la página Nosotros y la sección
+ * "Respaldo" de la home. Se extraen a una función auxiliar para evitar
+ * la duplicación de código (SonarQube).
+ *
+ * @return string[]
+ */
+function quantia_fallback_bank_highlight_descriptions(): array {
+    return array(
+        __( 'MMG Bank es una institución bancaria con amplia trayectoria en el sector financiero panameño.', 'quantia-hub' ),
+        __( 'MMG Bank Corporation está regulado y supervisado por la Superintendencia de Bancos de Panamá y la Superintendencia del Mercado de Valores.', 'quantia-hub' ),
+        __( 'Tratamos tus datos conforme a la normativa panameña de protección de datos personales.', 'quantia-hub' ),
+    );
+}
+
 function quantia_fallback_about_highlights(): array {
+    $descriptions = quantia_fallback_bank_highlight_descriptions();
+
     return array(
         array(
             'title'       => __( 'Una solución de MMG Bank', 'quantia-hub' ),
-            'description' => __( 'MMG Bank es una institución bancaria con amplia trayectoria en el sector financiero panameño.', 'quantia-hub' ),
+            'description' => $descriptions[0],
         ),
         array(
             'title'       => __( 'Entidades que nos regulan', 'quantia-hub' ),
-            'description' => __( 'MMG Bank Corporation está regulado y supervisado por la Superintendencia de Bancos de Panamá y la Superintendencia del Mercado de Valores.', 'quantia-hub' ),
+            'description' => $descriptions[1],
         ),
         array(
             'title'       => __( 'Tu información protegida', 'quantia-hub' ),
-            'description' => __( 'Tratamos tus datos conforme a la normativa panameña de protección de datos personales.', 'quantia-hub' ),
+            'description' => $descriptions[2],
         ),
     );
 }
@@ -795,6 +812,8 @@ function quantia_fallback_regulators(): array {
 }
 
 function quantia_fallback_trust_bank(): array {
+    $descriptions = quantia_fallback_bank_highlight_descriptions();
+
     return array(
         'heading'    => __( 'Quantia Hub es una solución de MMG Bank.', 'quantia-hub' ),
         'image'      => quantia_managed_image_src( 'home_trust_bank' ),
@@ -804,15 +823,15 @@ function quantia_fallback_trust_bank(): array {
         'items'      => array(
             array(
                 'title' => __( 'Respaldo de MMG Bank', 'quantia-hub' ),
-                'text'  => __( 'MMG Bank es una institución bancaria con amplia trayectoria en el sector financiero panameño.', 'quantia-hub' ),
+                'text'  => $descriptions[0],
             ),
             array(
                 'title' => __( 'Entidades que nos regulan', 'quantia-hub' ),
-                'text'  => __( 'MMG Bank Corporation está regulado y supervisado por la Superintendencia de Bancos de Panamá y la Superintendencia del Mercado de Valores.', 'quantia-hub' ),
+                'text'  => $descriptions[1],
             ),
             array(
                 'title' => __( 'Tu información protegida', 'quantia-hub' ),
-                'text'  => __( 'Tratamos tus datos conforme a la normativa panameña de protección de datos personales.', 'quantia-hub' ),
+                'text'  => $descriptions[2],
             ),
         ),
         'cta_label'  => __( 'Conoce más sobre nosotros', 'quantia-hub' ),

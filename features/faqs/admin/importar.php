@@ -2,19 +2,6 @@
 /**
  * FAQ import and export.
  *
- * This module renders the import screen with the template download, the file
- * upload and the direct JSON paste. It also handles every import handler and
- * the export. Each successful import is recorded through the logger of the
- * history module. Access is gated through the manage_options capability.
- *
- * Importación y exportación de FAQ.
- *
- * Este módulo renderiza la pantalla de importación con la descarga de la
- * plantilla, la carga del archivo y el pegado directo del JSON. También maneja
- * cada controlador de importación y la exportación. Cada importación exitosa
- * se registra a través del registrador del módulo de historial. El acceso está
- * limitado por la capability manage_options.
- *
  * @package QuantiaHub
  */
 
@@ -104,7 +91,7 @@ function quantia_render_faqs_importar(): void {
             <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" enctype="multipart/form-data">
                 <?php wp_nonce_field( 'quantia_faq_import' ); ?>
                 <input type="hidden" name="action" value="quantia_faq_import">
-                <p><input type="file" name="faq_file" accept=".json,application/json" required></p>
+                <p><input type="file" aria-label="<?php esc_attr_e( 'JSON file to import', 'quantia-hub' ); ?>" name="faq_file" accept=".json,application/json" required></p>
                 <p>
                     <button type="submit" class="button button-primary">
                         <?php esc_html_e( 'Import file', 'quantia-hub' ); ?>
@@ -118,7 +105,7 @@ function quantia_render_faqs_importar(): void {
             <form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>">
                 <?php wp_nonce_field( 'quantia_faq_quick_import' ); ?>
                 <input type="hidden" name="action" value="quantia_faq_quick_import">
-                <textarea name="quick_json" rows="14" class="large-text code"
+                <textarea aria-label="<?php esc_attr_e( 'Paste the JSON with the questions here', 'quantia-hub' ); ?>" name="quick_json" rows="14" class="large-text code"
                     style="font-family:Consolas,Monaco,monospace;font-size:13px"
                     placeholder="<?php esc_attr_e( 'Paste the JSON with the questions here', 'quantia-hub' ); ?>" required></textarea>
                 <p class="submit" style="margin-top:16px">

@@ -2,21 +2,6 @@
 /**
  * FAQ administration list.
  *
- * This module renders the FAQ list with the search field, the category filter,
- * the product filter, the visibility filter and the row actions. Every row
- * action is available to any user with the manage_options capability because
- * the FAQ administration now relies on the native WordPress capability system
- * after the permission module was removed.
- *
- * Listado de administración de FAQ.
- *
- * Este módulo renderiza el listado de FAQ con el campo de búsqueda, el filtro
- * por categoría, el filtro por producto, el filtro por visibilidad y las
- * acciones por fila. Cada acción por fila está disponible para cualquier
- * usuario con la capability manage_options porque la administración de FAQ
- * ahora depende del sistema nativo de capabilities de WordPress tras la
- * eliminación del módulo de permisos.
- *
  * @package QuantiaHub
  */
 
@@ -136,11 +121,11 @@ function quantia_render_faq_list(): void {
         <form method="get" style="margin-top:16px;padding:14px 16px;background:#fff;border:1px solid #c3c4c7;border-radius:4px;">
             <input type="hidden" name="page" value="quantia-faqs">
             <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
-                <input type="search" name="s" value="<?php echo esc_attr( $search ); ?>"
+                <input type="search" aria-label="<?php esc_attr_e( 'Search by question or answer', 'quantia-hub' ); ?>" name="s" value="<?php echo esc_attr( $search ); ?>"
                        placeholder="<?php esc_attr_e( 'Search by question or answer', 'quantia-hub' ); ?>"
                        style="min-width:280px;height:32px;padding:0 8px">
 
-                <select name="cat" style="min-width:180px;height:32px">
+                <select aria-label="<?php esc_attr_e( 'All categories', 'quantia-hub' ); ?>" name="cat" style="min-width:180px;height:32px">
                     <option value=""><?php esc_html_e( 'All categories', 'quantia-hub' ); ?></option>
                     <?php if ( $uncategorized_count > 0 ) : ?>
                         <option value="__none__" <?php selected( $filter_cat, '__none__' ); ?>>
@@ -162,7 +147,7 @@ function quantia_render_faq_list(): void {
                     <?php endforeach; ?>
                 </select>
 
-                <select name="product" style="min-width:180px;height:32px">
+                <select aria-label="<?php esc_attr_e( 'All locations', 'quantia-hub' ); ?>" name="product" style="min-width:180px;height:32px">
                     <option value=""><?php esc_html_e( 'All locations', 'quantia-hub' ); ?></option>
                     <?php foreach ( $product_labels as $key => $label ) : ?>
                         <option value="<?php echo esc_attr( $key ); ?>" <?php selected( $filter_product, $key ); ?>>
@@ -171,7 +156,7 @@ function quantia_render_faq_list(): void {
                     <?php endforeach; ?>
                 </select>
 
-                <select name="visible" style="min-width:150px;height:32px">
+                <select aria-label="<?php esc_attr_e( 'Any visibility', 'quantia-hub' ); ?>" name="visible" style="min-width:150px;height:32px">
                     <option value=""><?php esc_html_e( 'Any visibility', 'quantia-hub' ); ?></option>
                     <option value="1" <?php selected( $filter_visible, '1' ); ?>><?php esc_html_e( 'Visible only', 'quantia-hub' ); ?></option>
                     <option value="0" <?php selected( $filter_visible, '0' ); ?>><?php esc_html_e( 'Hidden only', 'quantia-hub' ); ?></option>
