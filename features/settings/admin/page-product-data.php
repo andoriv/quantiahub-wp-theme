@@ -59,6 +59,17 @@ function quantia_settings_page_product_data(): void {
                     <th><label for="card_replacement_fee"><?php esc_html_e( 'Card replacement fee', 'quantia-hub' ); ?></label></th>
                     <td><input type="text" id="card_replacement_fee" name="card_replacement_fee" value="<?php echo esc_attr( $data['card_replacement_fee'] ?? 'B/. 26.75' ); ?>" class="regular-text"></td>
                 </tr>
+                <tr>
+                    <th scope="row">
+                        <label for="fee_effective_date"><?php esc_html_e( 'Fecha de entrada en vigor (Tarifario)', 'quantia-hub' ); ?></label>
+                    </th>
+                    <td>
+                        <input type="text" id="fee_effective_date" name="fee_effective_date" 
+                            value="<?php echo esc_attr( quantia_product_data( 'fee_effective_date', '1 de enero de 2026' ) ); ?>" 
+                            class="regular-text">
+                        <p class="description"><?php esc_html_e( 'Ejemplo: 1 de enero de 2026. Se mostrará en la página de Tarifas y en los documentos legales.', 'quantia-hub' ); ?></p>
+                    </td>
+                </tr>
             </table>
 
             <p class="submit"><button type="submit" class="button button-primary"><?php esc_html_e( 'Save changes', 'quantia-hub' ); ?></button></p>

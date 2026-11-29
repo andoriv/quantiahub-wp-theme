@@ -27,7 +27,7 @@ get_header();
                     <span class="text-qh"><?php esc_html_e( 'tu consulta.', 'quantia-hub' ); ?></span>
                 </h2>
                 <p class="mt-6 max-w-sm text-base leading-relaxed text-ink/65">
-                    <?php esc_html_e( 'Un ejecutivo te contacta lo antes posible. Los campos con', 'quantia-hub' ); ?>
+                    <?php esc_html_e( 'Un ejecutivo te estará contactando. Los campos con', 'quantia-hub' ); ?>
                     <span class="font-semibold text-qh">*</span>
                     <?php esc_html_e( 'son obligatorios.', 'quantia-hub' ); ?>
                 </p>

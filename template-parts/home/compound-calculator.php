@@ -203,14 +203,14 @@ $marquee_x3   = trim( str_repeat( $marquee_text, 3 ) );
             </div>
 
             <div class="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 sm:flex-row sm:items-center sm:justify-between">
-                <p class="max-w-xl text-xs leading-relaxed text-white/45">
+                <p class="w-full text-xs leading-relaxed text-white/45">
                     <?php echo esc_html( $disclaimer ); ?>
                 </p>
-                <a href="<?php echo esc_url( home_url( '/aprende/interes-simple-y-compuesto/' ) ); ?>"
+                <!-- <a href="<?php echo esc_url( home_url( '/aprende/interes-simple-y-compuesto/' ) ); ?>"
                     class="group inline-flex shrink-0 items-center gap-2 text-sm font-bold text-qh-300 transition-colors hover:text-white">
                     <?php esc_html_e( 'Entiende la diferencia', 'quantia-hub' ); ?>
                     <?php echo quantia_icon( 'arrow-up-right', 'h-4 w-4 transition-transform duration-200 ease-out group-hover:-translate-y-0.5 group-hover:translate-x-0.5' ); ?>
-                </a>
+                </a> -->
             </div>
         </div>
     </section>

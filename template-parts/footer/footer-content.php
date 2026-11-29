@@ -188,7 +188,12 @@ $has_legal = $show_legal_terms || $show_legal_privacy || $show_legal_claims || $
         </section>
 
         <div class="mt-12 flex flex-col gap-5 border-t border-white/10 pt-10 lg:flex-row lg:items-center lg:justify-between">
-            <p class="shrink-0 text-xs text-white/45">© 2026 MMG Bank Corporation. Todos los derechos reservados.</p>
+            <div class="flex flex-col gap-2">
+                <p class="shrink-0 text-xs text-white/45">© 2026 MMG Bank Corporation. Todos los derechos reservados.</p>
+                <a href="https://www.mmgbank.com/en-pdp/" target="_blank" rel="noopener noreferrer" class="text-xs text-white/45 underline-offset-2 transition-colors duration-150 ease-out hover:text-white hover:underline">
+                    Política de Privacidad y Seguridad en línea.
+                </a>
+            </div>
         </div>
 
         <p class="mt-6 max-w-4xl text-[11px] leading-relaxed text-white/45">

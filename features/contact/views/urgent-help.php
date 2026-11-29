@@ -18,23 +18,23 @@ $wa_url    = $wa_base . '?text=' . $wa_msg;
             </p>
             <h2 id="urgente-titulo"
                 class="mt-4 font-display text-[clamp(1.75rem,1.1rem+2.6vw,3.5rem)] font-extrabold leading-[1.02] tracking-[-0.04em]">
-                <?php esc_html_e( '¿Perdiste tu tarjeta o ves un cargo', 'quantia-hub' ); ?>
-                <span class="text-qh-300"><?php esc_html_e( 'que no reconoces?', 'quantia-hub' ); ?></span>
+                <?php esc_html_e( '¿Perdiste tu tarjeta o identificaste una ', 'quantia-hub' ); ?>
+                <span class="text-qh-300"><?php esc_html_e( 'transacción que no reconoces?', 'quantia-hub' ); ?></span>
             </h2>
 
             <ol class="mt-8 space-y-4">
                 <li class="flex gap-4">
                     <span class="font-display text-lg font-extrabold text-qh-300">1</span>
                     <p class="text-base leading-relaxed text-white/75">
-                        <span class="font-semibold text-white"><?php esc_html_e( 'Bloquéala ahora desde la app.', 'quantia-hub' ); ?></span>
-                        <?php esc_html_e( 'Entra a Tarjeta y toca Bloquear. Es inmediato.', 'quantia-hub' ); ?>
+                        <span class="font-semibold text-white"><?php esc_html_e( 'Bloquéala desde la app: ', 'quantia-hub' ); ?></span>
+                        <?php esc_html_e( 'entra a productos, mi tarjeta, bloquear y listo.', 'quantia-hub' ); ?>
                     </p>
                 </li>
                 <li class="flex gap-4">
                     <span class="font-display text-lg font-extrabold text-qh-300">2</span>
                     <p class="text-base leading-relaxed text-white/75">
-                        <span class="font-semibold text-white"><?php esc_html_e( 'Repórtala con nosotros', 'quantia-hub' ); ?></span>
-                        <?php esc_html_e( 'para gestionar tu caso o una reposición.', 'quantia-hub' ); ?>
+                        <span class="font-semibold text-white"><?php esc_html_e( 'En caso de la transacción:', 'quantia-hub' ); ?></span>
+                        <?php esc_html_e( 'repórtala con nosotros para gestionar tu caso o una reposición de tarjeta.', 'quantia-hub' ); ?>
                     </p>
                 </li>
             </ol>

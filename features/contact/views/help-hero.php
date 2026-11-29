@@ -13,8 +13,8 @@ $topics        = quantia_get_faq_categories_from_cpt();
             <p class="text-sm font-semibold text-qh-700">Centro de ayuda</p>
 
             <h1 class="mt-4 font-display text-[clamp(2.125rem,1.2rem+3.8vw,5rem)] font-extrabold leading-[0.96] tracking-[-0.045em] text-ink">
-                Hola, ¿en qué<br>
-                <span class="text-qh">te ayudamos?</span>
+                Hola, ¿cómo te<br>
+                <span class="text-qh">podemos ayudar?</span>
             </h1>
 
             <form role="search" data-support-search
@@ -68,7 +68,7 @@ $topics        = quantia_get_faq_categories_from_cpt();
 
             <div data-parallax data-parallax-speed="0.6" class="absolute -right-3 bottom-24 sm:-right-8">
                 <p class="max-w-[200px] rounded-2xl rounded-br-md bg-qh px-4 py-3 text-sm font-medium text-white shadow-[0_16px_40px_-16px_rgba(11,31,23,0.45)]">
-                    Quiero bloquear mi tarjeta
+                    Quiero aprender a invertir.
                 </p>
             </div>
 

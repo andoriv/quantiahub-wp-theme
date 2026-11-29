@@ -170,7 +170,7 @@ function quantia_settings_save_product_data(): void {
     }
     check_admin_referer( 'quantia_settings_product_data' );
 
-    $value = array(
+        $value = array(
         'account_rate'         => quantia_parse_float( $_POST['account_rate'] ?? 0.04 ),
         'account_max_balance'  => (int) ( $_POST['account_max_balance'] ?? 50000 ),
         'investment_minimum'   => (int) ( $_POST['investment_minimum'] ?? 100 ),
@@ -179,6 +179,7 @@ function quantia_settings_save_product_data(): void {
         'card_emission_fee'    => sanitize_text_field( $_POST['card_emission_fee'] ?? 'B/. 21.40' ),
         'card_annual_fee'      => sanitize_text_field( $_POST['card_annual_fee'] ?? 'B/. 21.40' ),
         'card_replacement_fee' => sanitize_text_field( $_POST['card_replacement_fee'] ?? 'B/. 26.75' ),
+        'fee_effective_date'   => sanitize_text_field( $_POST['fee_effective_date'] ?? '1 de enero de 2026' ),
     );
 
     quantia_settings_update( 'product_data', $value );

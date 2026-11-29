@@ -211,10 +211,6 @@ function quantia_fallback_legal_documents(): array {
     );
 }
 
-/* =========================================================
- * Términos legales — portado de legalTerms.ts
- * ========================================================= */
-
 function quantia_legal_terms_sections(): array {
     return array(
         array(

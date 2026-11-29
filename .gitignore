@@ -6,6 +6,7 @@
 *.key
 secrets.json
 opencode.json
+.scannerwork/
 
 # --- Carpetas Locales / Temporales ---
 script/

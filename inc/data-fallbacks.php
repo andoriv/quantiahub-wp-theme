@@ -45,7 +45,7 @@ function quantia_fallback_benefits(): array {
             'points' => array(
                 __( 'Compra de activos sin costo', 'quantia-hub' ),
                 __( 'Los rendimientos generados se reinvierten para aprovechar el interés compuesto.', 'quantia-hub' ),
-                __( 'Cuatro fondos gestionados por especialistas', 'quantia-hub' ),
+                __( 'Fondos disponibles administrados por MMG Asset Management.', 'quantia-hub' ),
             ),
             'screen' => 'inversiones',
             'screen_label' => __( 'Pantalla de inversiones de la app con el valor del portafolio y su distribución', 'quantia-hub' ),

@@ -100,6 +100,13 @@ $marquee_x3  = trim( str_repeat( $marquee_raw, 3 ) );
                     <p class="mt-5 max-w-md text-base leading-relaxed text-ink/65" data-fee-description>
                         <?php echo esc_html( $default_schedule['description'] ); ?>
                     </p>
+                    
+                    <p class="mt-3 text-sm font-semibold text-ink/50">
+                        <?php 
+                        $effective_date = quantia_product_data( 'fee_effective_date', '1 de enero de 2026' );
+                        printf( esc_html__( 'Vigente desde: %s', 'quantia-hub' ), esc_html( $effective_date ) ); 
+                        ?>
+                    </p>
                 </div>
 
                 <div role="tablist" aria-label="<?php esc_attr_e( 'Tipo de cliente', 'quantia-hub' ); ?>"

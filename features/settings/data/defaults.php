@@ -100,6 +100,7 @@ function quantia_settings_default( string $key ) {
             'card_emission_fee'    => 'B/. 21.40',
             'card_annual_fee'      => 'B/. 21.40',
             'card_replacement_fee' => 'B/. 26.75',
+            'fee_effective_date'   => '1 de enero de 2026', 
         ),
         'learn_concepts' => array(
             'rows' => array(

@@ -16,22 +16,29 @@ if ( empty( $schedules ) ) {
 <div class="space-y-12">
     <?php foreach ( $schedules as $index => $schedule ) : ?>
         <div>
+            <div>
             <h4 class="font-display text-xl font-bold tracking-[-0.02em] text-ink">
                 <?php
                 printf(
-                    /* translators: 1: número de tarifario, 2: etiqueta del tarifario */
                     esc_html__( '%1$d. Tarifas para %2$s', 'quantia-hub' ),
                     (int) ( $index + 1 ),
                     esc_html( $schedule['label'] )
                 );
                 ?>
             </h4>
+            
+            <p class="mt-1 text-sm font-medium text-ink/60">
+                <?php 
+                $effective_date = quantia_product_data( 'fee_effective_date', '1 de enero de 2026' );
+                printf( esc_html__( 'Entrada en vigor: %s', 'quantia-hub' ), esc_html( $effective_date ) ); 
+                ?>
+            </p>
+
             <div class="mt-4 overflow-x-auto rounded-2xl border border-ink/10">
                 <table class="w-full min-w-[520px] border-collapse text-left text-sm">
                     <caption class="sr-only">
                         <?php
                         printf(
-                            /* translators: %s: etiqueta del tarifario */
                             esc_html__( 'Tarifas para %s', 'quantia-hub' ),
                             esc_html( $schedule['label'] )
                         );
