@@ -8,34 +8,6 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Agrega el menú de Contactos dentro de Quantia Hub.
- */
-add_action( 'admin_menu', 'quantia_add_contacts_menu', 20 );
-
-function quantia_add_contacts_menu(): void {
-    if ( ! function_exists( 'acf_add_options_page' ) ) {
-        add_menu_page(
-            __( 'Quantia Hub', 'quantia-hub' ),
-            __( 'Quantia Hub', 'quantia-hub' ),
-            'manage_options',
-            'quantia-hub',
-            '__return_null',
-            'dashicons-admin-generic',
-            3
-        );
-    }
-
-    add_submenu_page(
-        'quantia-hub',
-        __( 'Contactos', 'quantia-hub' ),
-        __( 'Contactos', 'quantia-hub' ),
-        'manage_options',
-        'edit.php?post_type=contacto'
-    );
-}
-
-
-/**
  * Personaliza las columnas de la lista de contactos.
  */
 add_filter(
@@ -124,71 +96,23 @@ function quantia_contact_column_content(
             switch ( $status ) {
 
                 case 'sent':
-
-                    echo '<span style="
-                        color:#008a20;
-                        font-weight:600;
-                    ">';
-
-                    echo '✓ Enviado';
-
-                    echo '</span>';
-
+                    echo '<span style="color:#008a20;font-weight:600;">✓ Enviado</span>';
                     break;
-
 
                 case 'failed':
-
-                    echo '<span style="
-                        color:#d63638;
-                        font-weight:600;
-                    ">';
-
-                    echo '✕ Fallido';
-
-                    echo '</span>';
-
+                    echo '<span style="color:#d63638;font-weight:600;">✕ Fallido</span>';
                     break;
-
 
                 case 'invalid_recipient':
-
-                    echo '<span style="
-                        color:#d63638;
-                        font-weight:600;
-                    ">';
-
-                    echo '✕ Destinatario inválido';
-
-                    echo '</span>';
-
+                    echo '<span style="color:#d63638;font-weight:600;">✕ Destinatario inválido</span>';
                     break;
-
 
                 case 'pending':
-
-                    echo '<span style="
-                        color:#996800;
-                        font-weight:600;
-                    ">';
-
-                    echo '● Pendiente';
-
-                    echo '</span>';
-
+                    echo '<span style="color:#996800;font-weight:600;">● Pendiente</span>';
                     break;
 
-
                 default:
-
-                    echo '<span style="
-                        color:#646970;
-                    ">';
-
-                    echo '— Sin información';
-
-                    echo '</span>';
-
+                    echo '<span style="color:#646970;">— Sin información</span>';
                     break;
             }
 
@@ -223,403 +147,85 @@ function quantia_contact_metabox(): void {
  */
 function quantia_render_contact_metabox( $post ): void {
 
-    $first = get_post_meta(
-        $post->ID,
-        '_quantia_contact_first_name',
-        true
-    );
+    $first = get_post_meta( $post->ID, '_quantia_contact_first_name', true );
+    $last  = get_post_meta( $post->ID, '_quantia_contact_last_name', true );
 
-    $last = get_post_meta(
-        $post->ID,
-        '_quantia_contact_last_name',
-        true
-    );
-
-    /*
-     * Compatibilidad con contactos antiguos.
-     */
     if ( $first === '' && $last === '' ) {
-
-        $legacy_name = get_post_meta(
-            $post->ID,
-            '_quantia_contact_name',
-            true
-        );
-
+        $legacy_name = get_post_meta( $post->ID, '_quantia_contact_name', true );
         if ( $legacy_name ) {
             $first = $legacy_name;
         }
     }
 
-
-    /*
-     * Información del contacto.
-     */
-    $email = get_post_meta(
-        $post->ID,
-        '_quantia_contact_email',
-        true
-    );
-
-    $phone = get_post_meta(
-        $post->ID,
-        '_quantia_contact_phone',
-        true
-    );
-
-    $ip = get_post_meta(
-        $post->ID,
-        '_quantia_contact_ip',
-        true
-    );
-
-    $submitted = get_post_meta(
-        $post->ID,
-        '_quantia_contact_submitted',
-        true
-    );
-
-
-    /*
-     * Estado del envío del correo.
-     */
-    $mail_status = get_post_meta(
-        $post->ID,
-        '_quantia_contact_mail_status',
-        true
-    );
-
+    $email     = get_post_meta( $post->ID, '_quantia_contact_email', true );
+    $phone     = get_post_meta( $post->ID, '_quantia_contact_phone', true );
+    $ip        = get_post_meta( $post->ID, '_quantia_contact_ip', true );
+    $submitted = get_post_meta( $post->ID, '_quantia_contact_submitted', true );
+    $mail_status = get_post_meta( $post->ID, '_quantia_contact_mail_status', true );
 
     switch ( $mail_status ) {
-
         case 'sent':
-
-            $mail_status_label =
-                '✓ Enviado correctamente';
-
-            $mail_status_color =
-                '#008a20';
-
+            $mail_status_label = '✓ Enviado correctamente';
+            $mail_status_color = '#008a20';
             break;
-
-
         case 'failed':
-
-            $mail_status_label =
-                '✕ Falló el envío';
-
-            $mail_status_color =
-                '#d63638';
-
+            $mail_status_label = '✕ Falló el envío';
+            $mail_status_color = '#d63638';
             break;
-
-
         case 'invalid_recipient':
-
-            $mail_status_label =
-                '✕ Destinatario inválido';
-
-            $mail_status_color =
-                '#d63638';
-
+            $mail_status_label = '✕ Destinatario inválido';
+            $mail_status_color = '#d63638';
             break;
-
-
         case 'pending':
-
-            $mail_status_label =
-                '● Pendiente';
-
-            $mail_status_color =
-                '#996800';
-
+            $mail_status_label = '● Pendiente';
+            $mail_status_color = '#996800';
             break;
-
-
         default:
-
-            $mail_status_label =
-                '— Sin información';
-
-            $mail_status_color =
-                '#646970';
-
+            $mail_status_label = '— Sin información';
+            $mail_status_color = '#646970';
             break;
     }
 
+    echo '<table class="form-table" role="presentation"><tbody>';
 
-    /**
-     * Tabla con información general.
-     */
-    echo '<table class="form-table" role="presentation">';
-    echo '<tbody>';
+    echo '<tr><th scope="row" style="width:180px;"><strong>Nombre</strong></th><td>' . ( $first ? esc_html( $first ) : '—' ) . '</td></tr>';
+    echo '<tr><th scope="row"><strong>Apellido</strong></th><td>' . ( $last ? esc_html( $last ) : '—' ) . '</td></tr>';
 
-
-    /*
-     * Nombre.
-     */
-    echo '<tr>';
-
-    echo '<th scope="row" style="width:180px;">';
-    echo '<strong>';
-    echo esc_html__(
-        'Nombre',
-        'quantia-hub'
-    );
-    echo '</strong>';
-    echo '</th>';
-
-    echo '<td>';
-    echo $first
-        ? esc_html( $first )
-        : '—';
-    echo '</td>';
-
-    echo '</tr>';
-
-
-    /*
-     * Apellido.
-     */
-    echo '<tr>';
-
-    echo '<th scope="row">';
-    echo '<strong>';
-    echo esc_html__(
-        'Apellido',
-        'quantia-hub'
-    );
-    echo '</strong>';
-    echo '</th>';
-
-    echo '<td>';
-    echo $last
-        ? esc_html( $last )
-        : '—';
-    echo '</td>';
-
-    echo '</tr>';
-
-
-    /*
-     * Email.
-     */
-    echo '<tr>';
-
-    echo '<th scope="row">';
-    echo '<strong>';
-    echo esc_html__(
-        'Email',
-        'quantia-hub'
-    );
-    echo '</strong>';
-    echo '</th>';
-
-    echo '<td>';
-
+    echo '<tr><th scope="row"><strong>Email</strong></th><td>';
     if ( $email ) {
-
-        echo '<a href="mailto:'
-            . esc_attr( $email )
-            . '">';
-
-        echo esc_html( $email );
-
-        echo '</a>';
-
+        echo '<a href="mailto:' . esc_attr( $email ) . '">' . esc_html( $email ) . '</a>';
     } else {
-
         echo '—';
     }
+    echo '</td></tr>';
 
-    echo '</td>';
+    echo '<tr><th scope="row"><strong>Teléfono</strong></th><td>' . ( $phone ? esc_html( $phone ) : '—' ) . '</td></tr>';
+    echo '<tr><th scope="row"><strong>IP</strong></th><td>' . ( $ip ? esc_html( $ip ) : '—' ) . '</td></tr>';
+    echo '<tr><th scope="row"><strong>Fecha de envío</strong></th><td>' . ( $submitted ? esc_html( $submitted ) : '—' ) . '</td></tr>';
+    echo '<tr><th scope="row"><strong>Estado del correo</strong></th><td><strong style="color:' . esc_attr( $mail_status_color ) . ';">' . esc_html( $mail_status_label ) . '</strong></td></tr>';
 
-    echo '</tr>';
+    echo '</tbody></table>';
 
+    echo '<h3 style="margin-top:20px;">Mensaje</h3>';
+    echo '<div style="background:#f6f7f7;padding:16px;border-radius:6px;white-space:pre-wrap;">' . esc_html( $post->post_content ) . '</div>';
 
-    /*
-     * Teléfono.
-     */
-    echo '<tr>';
-
-    echo '<th scope="row">';
-    echo '<strong>';
-    echo esc_html__(
-        'Teléfono',
-        'quantia-hub'
-    );
-    echo '</strong>';
-    echo '</th>';
-
-    echo '<td>';
-
-    echo $phone
-        ? esc_html( $phone )
-        : '—';
-
-    echo '</td>';
-
-    echo '</tr>';
-
-
-    /*
-     * IP.
-     */
-    echo '<tr>';
-
-    echo '<th scope="row">';
-    echo '<strong>';
-    echo esc_html__(
-        'IP',
-        'quantia-hub'
-    );
-    echo '</strong>';
-    echo '</th>';
-
-    echo '<td>';
-
-    echo $ip
-        ? esc_html( $ip )
-        : '—';
-
-    echo '</td>';
-
-    echo '</tr>';
-
-
-    /*
-     * Fecha de envío.
-     */
-    echo '<tr>';
-
-    echo '<th scope="row">';
-    echo '<strong>';
-    echo esc_html__(
-        'Fecha de envío',
-        'quantia-hub'
-    );
-    echo '</strong>';
-    echo '</th>';
-
-    echo '<td>';
-
-    echo $submitted
-        ? esc_html( $submitted )
-        : '—';
-
-    echo '</td>';
-
-    echo '</tr>';
-
-
-    /*
-     * Estado del correo.
-     */
-    echo '<tr>';
-
-    echo '<th scope="row">';
-    echo '<strong>';
-    echo esc_html__(
-        'Estado del correo',
-        'quantia-hub'
-    );
-    echo '</strong>';
-    echo '</th>';
-
-    echo '<td>';
-
-    echo '<strong style="color:'
-        . esc_attr( $mail_status_color )
-        . ';">';
-
-    echo esc_html( $mail_status_label );
-
-    echo '</strong>';
-
-    echo '</td>';
-
-    echo '</tr>';
-
-
-    echo '</tbody>';
-    echo '</table>';
-
-
-    /**
-     * Mensaje enviado por el cliente.
-     */
-    echo '<h3 style="margin-top:20px;">';
-
-    echo esc_html__(
-        'Mensaje',
-        'quantia-hub'
-    );
-
-    echo '</h3>';
-
-
-    echo '<div style="
-        background:#f6f7f7;
-        padding:16px;
-        border-radius:6px;
-        white-space:pre-wrap;
-    ">';
-
-    echo esc_html(
-        $post->post_content
-    );
-
-    echo '</div>';
-
-
-    /**
-     * Botón para responder al cliente.
-     */
     if ( $email ) {
-
-        echo '<p style="margin-top:20px;">';
-
-        echo '<a
-            class="button button-primary"
-            href="mailto:'
-            . esc_attr( $email )
-            . '"
-        >';
-
-        echo esc_html__(
-            'Responder por email',
-            'quantia-hub'
-        );
-
-        echo '</a>';
-
-        echo '</p>';
+        echo '<p style="margin-top:20px;"><a class="button button-primary" href="mailto:' . esc_attr( $email ) . '">Responder por email</a></p>';
     }
 }
 
 
 /**
- * Oculta los campos estándar del editor,
- * porque el contacto es de solo consulta.
+ * Oculta los campos estándar del editor, porque el contacto es de solo consulta.
  */
 add_action(
     'admin_head',
     function () {
-
         global $post_type;
-
         if ( 'contacto' === $post_type ) {
-
             echo '<style>
-
-                #titlediv {
-                    display:none !important;
-                }
-
-                #postdivrich {
-                    display:none !important;
-                }
-
+                #titlediv { display:none !important; }
+                #postdivrich { display:none !important; }
             </style>';
         }
     }
@@ -627,8 +233,7 @@ add_action(
 
 
 /**
- * Cambia "Editar" por "Ver" en la lista
- * de contactos.
+ * Cambia "Editar" por "Ver" en la lista de contactos.
  */
 add_filter(
     'post_row_actions',
@@ -642,28 +247,10 @@ function quantia_contact_row_actions(
     $post
 ): array {
 
-    if (
-        'contacto' === $post->post_type &&
-        isset( $actions['edit'] )
-    ) {
-
-        $actions['edit'] = str_replace(
-            __( 'Edit', 'quantia-hub' ),
-            __( 'Ver', 'quantia-hub' ),
-            $actions['edit']
-        );
-
-        $actions['edit'] = str_replace(
-            'Editar',
-            'Ver',
-            $actions['edit']
-        );
-
-        $actions['edit'] = str_replace(
-            'Edit',
-            'Ver',
-            $actions['edit']
-        );
+    if ( 'contacto' === $post->post_type && isset( $actions['edit'] ) ) {
+        $actions['edit'] = str_replace( __( 'Edit', 'quantia-hub' ), __( 'Ver', 'quantia-hub' ), $actions['edit'] );
+        $actions['edit'] = str_replace( 'Editar', 'Ver', $actions['edit'] );
+        $actions['edit'] = str_replace( 'Edit', 'Ver', $actions['edit'] );
     }
 
     return $actions;

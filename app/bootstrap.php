@@ -15,6 +15,8 @@ $quantia_helpers = array(
     '/app/helpers/seo.php',
     '/app/helpers/acf-options.php',
     '/app/helpers/language-detection.php',
+    '/app/helpers/admin-cleanup.php',
+    '/app/helpers/admin-menu.php',
 );
 
 foreach ( $quantia_helpers as $quantia_file ) {

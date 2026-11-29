@@ -143,9 +143,6 @@ $marquee_art  = trim( str_repeat( __( 'Inversión · Ahorros · Jubilación · '
                             'location' => 'about',
                             'class'    => '!px-7 !py-3.5 !text-base',
                         ) ); ?>
-                        <!-- <a href="<?php echo esc_url( home_url( '/productos/inversiones/' ) ); ?>" class="rounded-full border border-white/30 px-7 py-3.5 text-base font-semibold text-white transition-colors hover:border-white/70 hover:bg-white/10">
-                            <?php esc_html_e( 'Ver Inversiones', 'quantia-hub' ); ?>
-                        </a> -->
                     </div>
                 </div>
             </div>

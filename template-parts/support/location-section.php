@@ -32,7 +32,6 @@ $maps_url  = 'https://www.google.com/maps/place/MMG+Bank/@9.0080894,-79.4775544,
 
         <div data-parallax data-parallax-speed="0.12">
             <div class="overflow-hidden rounded-[2rem] bg-mist">
-                <!-- MAPA OFICIAL DE GOOGLE MAPS -->
                 <iframe 
                     id="google-maps-mmgtower"
                     src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d292.7877525812707!2d-79.47755444472365!3d9.008089393735279!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8faca8e3c043b96d%3A0x950286a7dd698ae7!2sMMG%20Bank!5e1!3m2!1sen!2spa!4v1795906952128!5m2!1sen!2spa" 

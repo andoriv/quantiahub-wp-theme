@@ -18,18 +18,15 @@ $sections     = $doc['sections'] ?? array();
 $collapsible  = count( $sections ) > 6;
 $has_sections = ! empty( $sections );
 
-// Sin línea superior en ningún documento. Solo mantenemos el padding.
 $top_classes = ( 1 === $number ) ? 'pt-0' : 'pt-16 md:pt-24';
 
 $plus_svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="h-4 w-4" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>';
 ?>
-<!-- IMPORTANTE: scroll-mt-32 md:scroll-mt-40 compensa el header fijo para que no tape el título -->
 <section id="<?php echo esc_attr( $doc['slug'] ); ?>"
     aria-labelledby="<?php echo esc_attr( $doc['slug'] . '-title' ); ?>"
     data-legal-doc
     class="scroll-mt-32 md:scroll-mt-40 <?php echo esc_attr( $top_classes ); ?> pb-16 md:pb-24">
 
-    <!-- Título del documento -->
     <div>
         <p class="font-display text-sm font-bold text-qh-700">
             <?php echo esc_html( sprintf( '%02d', $number ) ); ?> · <?php esc_html_e( 'Documento', 'quantia-hub' ); ?>

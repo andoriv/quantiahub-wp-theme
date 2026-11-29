@@ -1,6 +1,6 @@
 <?php
 /**
- * Tipos de contenido personalizados pendientes.
+ * Tipos de contenido personalizados.
  *
  * @package QuantiaHub
  */
@@ -18,13 +18,14 @@ function quantia_register_legacy_cpts(): void {
                 'singular_name' => __( 'Producto', 'quantia-hub' ),
                 'add_new_item'  => __( 'Añadir producto', 'quantia-hub' ),
                 'edit_item'     => __( 'Editar producto', 'quantia-hub' ),
-                'all_items'     => __( 'Todos los productos', 'quantia-hub' ),
+                'all_items'     => __( 'Productos', 'quantia-hub' ),
                 'menu_name'     => __( 'Productos', 'quantia-hub' ),
             ),
             'public'          => true,
             'has_archive'     => false,
             'rewrite'         => array( 'slug' => 'productos', 'with_front' => false ),
             'menu_icon'       => 'dashicons-chart-line',
+            'show_in_menu'    => 'quantia-hub', // Se agrupa bajo Quantia Hub
             'supports'        => array( 'title', 'editor', 'thumbnail', 'excerpt', 'page-attributes' ),
             'show_in_rest'    => true,
             'capability_type' => 'post',
@@ -39,13 +40,14 @@ function quantia_register_legacy_cpts(): void {
                 'singular_name' => __( 'Documento legal', 'quantia-hub' ),
                 'add_new_item'  => __( 'Añadir documento', 'quantia-hub' ),
                 'edit_item'     => __( 'Editar documento', 'quantia-hub' ),
-                'all_items'     => __( 'Todos los documentos', 'quantia-hub' ),
-                'menu_name'     => __( 'Legal', 'quantia-hub' ),
+                'all_items'     => __( 'Documentos legales', 'quantia-hub' ),
+                'menu_name'     => __( 'Documentos legales', 'quantia-hub' ),
             ),
             'public'          => true,
             'has_archive'     => false,
             'rewrite'         => array( 'slug' => 'legal', 'with_front' => false ),
             'menu_icon'       => 'dashicons-shield',
+            'show_in_menu'    => 'quantia-hub', // Se agrupa bajo Quantia Hub
             'supports'        => array( 'title', 'editor', 'revisions', 'page-attributes' ),
             'show_in_rest'    => true,
             'capability_type' => 'post',
@@ -67,6 +69,7 @@ function quantia_register_legacy_cpts(): void {
             'has_archive'     => false,
             'rewrite'         => array( 'slug' => 'testimonios', 'with_front' => false ),
             'menu_icon'       => 'dashicons-format-quote',
+            'show_in_menu'    => false, // Oculto del menú
             'supports'        => array( 'title', 'thumbnail', 'page-attributes' ),
             'show_in_rest'    => true,
             'capability_type' => 'post',

@@ -48,15 +48,6 @@ $steps        = quantia_fallback_claim_steps();
             <p class="mt-6 text-sm leading-relaxed text-ink/60">
                 <?php esc_html_e( 'Si no estás conforme con la respuesta, tienes 5 días hábiles para exponer tus razones por escrito y el banco te responde en otros 5 días hábiles.', 'quantia-hub' ); ?>
             </p>
-            <div class="mt-10">
-                <a href="<?php echo esc_url( home_url( '/legal/aclaraciones-y-reclamaciones/' ) ); ?>"
-                    class="group inline-flex items-center gap-4 rounded-full bg-ink py-2 pl-7 pr-2 text-base font-semibold text-white shadow-[0_18px_40px_-18px_rgba(11,31,23,0.6)] transition-colors hover:bg-qh-700 sm:text-lg">
-                    <span class="whitespace-nowrap"><?php esc_html_e( 'Ver procedimiento completo', 'quantia-hub' ); ?></span>
-                    <span class="flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-qh text-white transition-transform group-hover:rotate-45 sm:h-12 sm:w-12">
-                        <?php echo quantia_icon( 'arrow-up-right', 'h-5 w-5' ); ?>
-                    </span>
-                </a>
-            </div>
         </div>
     </div>
 </section>

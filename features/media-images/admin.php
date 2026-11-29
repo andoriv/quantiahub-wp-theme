@@ -7,22 +7,8 @@
 
 defined( 'ABSPATH' ) || exit;
 
-add_action( 'admin_menu', 'quantia_media_images_menu', 25 );
+add_action( 'admin_menu', 'quantia_media_images_menu', 7 );
 function quantia_media_images_menu(): void {
-    global $admin_page_hooks;
-
-    if ( empty( $admin_page_hooks['quantia-hub'] ) ) {
-        add_menu_page(
-            'Quantia Hub',
-            'Quantia Hub',
-            'manage_options',
-            'quantia-hub',
-            '__return_null',
-            'dashicons-admin-generic',
-            3
-        );
-    }
-
     add_submenu_page(
         'quantia-hub',
         __( 'Imágenes', 'quantia-hub' ),

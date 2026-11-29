@@ -9,11 +9,7 @@ defined( 'ABSPATH' ) || exit;
 
 add_action( 'admin_menu', 'quantia_visibility_admin_menu', 20 );
 function quantia_visibility_admin_menu(): void {
-    $parent = 'quantia-settings';
-    global $admin_page_hooks;
-    if ( ! isset( $admin_page_hooks[ $parent ] ) ) {
-        $parent = 'options-general.php';
-    }
+    $parent = 'quantia-hub';
 
     add_submenu_page(
         $parent,

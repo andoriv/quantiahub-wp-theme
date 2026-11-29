@@ -74,7 +74,6 @@ $contact_wa_num   = quantia_option( 'contact_whatsapp_number', '+507 6477-7460' 
 
     <?php if ( ! empty( $documents ) ) : ?>
 
-        <!-- Nav para móvil -->
         <nav aria-label="<?php esc_attr_e( 'Documentos legales', 'quantia-hub' ); ?>"
             class="sticky top-16 z-20 border-b border-ink/10 bg-white/95 backdrop-blur lg:hidden">
             <ul class="mx-auto flex max-w-6xl gap-2 overflow-x-auto px-5 py-3 sm:px-6">
@@ -92,10 +91,8 @@ $contact_wa_num   = quantia_option( 'contact_whatsapp_number', '+507 6477-7460' 
             </ul>
         </nav>
 
-        <!-- Grid Principal: lg:items-start es CLAVE para que el sidebar no se estire -->
         <div class="mx-auto grid max-w-6xl grid-cols-1 gap-12 px-5 py-16 sm:px-6 md:py-24 lg:grid-cols-[240px_1fr] lg:gap-20 lg:items-start">
 
-            <!-- Sidebar: lg:self-start y lg:sticky para que se quede fijo arriba -->
             <aside class="hidden lg:block lg:sticky lg:top-28 lg:self-start">
                 <nav aria-label="<?php esc_attr_e( 'Documentos legales', 'quantia-hub' ); ?>">
                     <p class="text-sm font-semibold text-ink/45"><?php esc_html_e( 'Documentos', 'quantia-hub' ); ?></p>
@@ -130,7 +127,6 @@ $contact_wa_num   = quantia_option( 'contact_whatsapp_number', '+507 6477-7460' 
                 </nav>
             </aside>
 
-            <!-- Contenido -->
             <div class="min-w-0">
                 <?php foreach ( $documents as $i => $doc ) :
                     set_query_var( 'legal_doc', $doc );

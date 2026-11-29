@@ -11,7 +11,6 @@ get_header();
 
 $post_obj = get_queried_object();
 
-// Si no es un documento legal válido, devolvemos 404
 if ( ! $post_obj instanceof WP_Post || 'documento_legal' !== $post_obj->post_type ) {
     global $wp_query;
     if ( $wp_query ) {
@@ -23,13 +22,11 @@ if ( ! $post_obj instanceof WP_Post || 'documento_legal' !== $post_obj->post_typ
     return;
 }
 
-// Obtenemos los datos normalizados del documento
 $doc = quantia_get_legal_document( $post_obj );
 ?>
 
 <main class="w-full bg-white">
 
-    <!-- Hero del documento individual -->
     <section class="relative w-full overflow-hidden bg-ink pb-16 pt-28 text-white sm:pb-20 md:pb-28 md:pt-36">
         <div class="mx-auto max-w-6xl px-5 sm:px-6">
             <nav aria-label="<?php esc_attr_e( 'Ruta', 'quantia-hub' ); ?>" class="text-xs text-white/50">
@@ -64,7 +61,6 @@ $doc = quantia_get_legal_document( $post_obj );
         </div>
     </section>
 
-    <!-- Contenido del documento -->
     <div class="mx-auto max-w-3xl px-5 py-16 sm:px-6 md:py-24">
         <?php if ( ! empty( $doc['sections'] ) ) : ?>
             <div class="space-y-12">

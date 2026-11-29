@@ -74,9 +74,6 @@ function quantia_setup(): void {
  * arguments.
  *
  * Filtro de argumentos de los menús de navegación.
- *
- * Se conserva como punto de extensión para personalizaciones futuras de los
- * argumentos por defecto de wp_nav_menu.
  */
 add_filter( 'wp_nav_menu_args', function ( $args ) {
     return $args;
@@ -84,9 +81,6 @@ add_filter( 'wp_nav_menu_args', function ( $args ) {
 
 /**
  * Sets the global content width when it is not already defined.
- *
- * WordPress uses this value to constrain the width of images and embeds
- * inserted through the classic editor.
  *
  * Define el ancho de contenido global cuando no está ya establecido.
  */
@@ -108,8 +102,6 @@ add_action( 'wp_head', function () {
 /**
  * Removes the WordPress emoji script and styles.
  *
- * Reduces requests and page weight without affecting site functionality.
- *
  * Elimina el script y los estilos de emojis de WordPress.
  */
 add_action( 'init', function () {
@@ -122,13 +114,14 @@ add_action( 'init', function () {
 /**
  * Seeds the required pages on theme activation.
  *
- * Creates the Tarifas, Aprende, Soporte, Nosotros and Centro legal pages when
- * they do not exist and assigns the corresponding page template. Idempotent.
- *
  * Siembra las páginas requeridas al activar el tema.
  */
 add_action( 'after_switch_theme', 'quantia_seed_required_pages' );
 function quantia_seed_required_pages(): void {
+    if ( get_option( 'quantia_pages_seeded' ) ) {
+        return;
+    }
+
     $pages = array(
         array(
             'title'    => __( 'Rates', 'quantia-hub' ),
@@ -178,14 +171,13 @@ function quantia_seed_required_pages(): void {
         update_post_meta( $page_id, '_wp_page_template', $page['template'] );
     }
 
+    update_option( 'quantia_pages_seeded', true );
+
     flush_rewrite_rules();
 }
 
 /**
  * Seeds the products of the producto custom post type when they do not exist.
- *
- * Publishes the four base products of the site. Existing drafts are republished.
- * Runs on admin_init and theme activation.
  *
  * Siembra los productos del CPT producto cuando no existen.
  */
@@ -196,17 +188,22 @@ function quantia_seed_products(): void {
         return;
     }
 
+    if ( get_option( 'quantia_products_seeded' ) ) {
+        return;
+    }
+
     $products = array(
         'inversiones' => __( 'Investments', 'quantia-hub' ),
         'alcancias'   => __( 'Saving jars', 'quantia-hub' ),
-        'jubilación'      => __( 'Retirement', 'quantia-hub' ),
+        'jubilación'  => __( 'Retirement', 'quantia-hub' ),
         'tarjeta'     => __( 'Visa debit card', 'quantia-hub' ),
     );
 
     $created = 0;
 
     foreach ( $products as $slug => $title ) {
-        $existing = get_page_by_path( $slug, OBJECT, 'producto' );
+        $safe_slug = sanitize_title( $slug );
+        $existing  = get_page_by_path( $safe_slug, OBJECT, 'producto' );
 
         if ( $existing ) {
             if ( 'publish' !== $existing->post_status ) {
@@ -222,13 +219,15 @@ function quantia_seed_products(): void {
             'post_type'   => 'producto',
             'post_status' => 'publish',
             'post_title'  => $title,
-            'post_name'   => $slug,
+            'post_name'   => $safe_slug,
         ) );
 
         if ( ! is_wp_error( $result ) && $result ) {
             $created++;
         }
     }
+
+    update_option( 'quantia_products_seeded', true );
 
     if ( $created > 0 ) {
         flush_rewrite_rules();
@@ -237,11 +236,6 @@ function quantia_seed_products(): void {
 
 /**
  * Allows triggering the page seeder manually through the URL.
- *
- * Activated with the query parameter quantia_seed set to pages and requires
- * administration capability.
- *
- * Permite disparar manualmente el sembrador de páginas desde la URL.
  */
 add_action( 'init', 'quantia_force_seed_pages' );
 function quantia_force_seed_pages(): void {
@@ -251,16 +245,12 @@ function quantia_force_seed_pages(): void {
     if ( ! current_user_can( 'manage_options' ) ) {
         return;
     }
+    delete_option( 'quantia_pages_seeded' );
     quantia_seed_required_pages();
 }
 
 /**
  * Allows triggering the product seeder manually through the URL.
- *
- * Activated with the query parameter quantia_seed set to products and requires
- * administration capability.
- *
- * Permite disparar manualmente el sembrador de productos desde la URL.
  */
 add_action( 'init', 'quantia_force_seed_products' );
 function quantia_force_seed_products(): void {
@@ -276,13 +266,6 @@ function quantia_force_seed_products(): void {
 
 /**
  * Intercepts requests to virtual products without a database entry.
- *
- * When a request reaches productos with a slug that has no producto post type
- * entry, a synthetic WP_Post object is built from the fallback data and injected
- * into the main query so that single-producto.php renders the product as if it
- * were published.
- *
- * Intercepta peticiones a productos virtuales sin entrada en la base de datos.
  */
 add_action( 'template_redirect', 'quantia_virtual_product_redirect', 1 );
 function quantia_virtual_product_redirect(): void {
@@ -369,12 +352,6 @@ function quantia_virtual_product_redirect(): void {
 
 /**
  * Forces the single-producto template for virtual products.
- *
- * Detects that the queried object is a synthetic product with zero ID and
- * returns the path to single-producto.php instead of the template WordPress
- * would have resolved by default.
- *
- * Fuerza la plantilla single-producto para productos virtuales.
  */
 add_filter( 'template_include', 'quantia_virtual_product_template', 99 );
 function quantia_virtual_product_template( $template ) {
@@ -400,11 +377,6 @@ function quantia_virtual_product_template( $template ) {
 
 /**
  * Allows triggering the article seeder manually through the URL.
- *
- * Activated with the query parameter quantia_seed set to articles and requires
- * administration capability.
- *
- * Permite disparar manualmente el sembrador de artículos desde la URL.
  */
 add_action( 'init', 'quantia_force_seed_articles' );
 function quantia_force_seed_articles(): void {
@@ -414,18 +386,18 @@ function quantia_force_seed_articles(): void {
     if ( ! current_user_can( 'manage_options' ) ) {
         return;
     }
+    delete_option( 'quantia_articles_seeded' );
     quantia_seed_articles();
 }
 
 /**
  * Seeds the sample articles of the Learn blog.
- *
- * Publishes five articles with visual, flexible body and categories assigned.
- * Does nothing when at least one article already exists as published or draft.
- *
- * Siembra los artículos de ejemplo del blog Aprende.
  */
 function quantia_seed_articles(): void {
+    if ( get_option( 'quantia_articles_seeded' ) ) {
+        return;
+    }
+
     $existing = get_posts( array(
         'post_type'      => 'articulo',
         'posts_per_page' => 1,
@@ -519,4 +491,6 @@ function quantia_seed_articles(): void {
 
         wp_set_object_terms( $post_id, $data['categories'], 'categoria_articulo' );
     }
+
+    update_option( 'quantia_articles_seeded', true );
 }
